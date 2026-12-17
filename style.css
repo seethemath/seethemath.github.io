@@ -1,0 +1,97 @@
+:root { --blue:#0072B2; --blue-fill:#DBEBF4; --orange:#E69F00; --orange-fill:#F5D794; --green:#2E8B2E; --green-fill:#BCDABC; --red:#C2185B; }
+:root { --ink:#1f2933; --soft:#5f6b76; --line:#dfe4e8; --code:#f5f8fa; }
+/* --blue、--orange 等主色由 build.py 从 common/colors.tex 写入 */
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+body { margin:0; color:var(--ink); background:#fff; font:16px/1.7 "Source Han Sans SC","Noto Sans SC",
+  -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+.top { background:var(--blue); color:#fff; }
+.top div { max-width:1120px; margin:0 auto; padding:30px 24px 26px; }
+.top h1 { margin:0; font-size:30px; line-height:1.3; font-weight:600; }
+.top p { margin:6px 0 0; opacity:.88; }
+.top a { color:#fff; text-decoration:none; } .top .home { font-size:15px; opacity:.88; } .top .home:hover { text-decoration:underline; }
+.top .mark { width:34px; margin:0 8px 0 0; display:inline-block; vertical-align:middle; }
+.page { max-width:1120px; margin:0 auto; padding:0 24px 120px; display:grid; grid-template-columns:148px minmax(0,1fr); gap:40px; }
+nav { position:sticky; top:0; align-self:start; padding-top:36px; display:flex; flex-direction:column; gap:2px; }
+nav a { color:var(--soft); text-decoration:none; padding:5px 0 5px 12px; border-left:3px solid var(--line); }
+nav a:hover { color:var(--blue); }
+nav a.on { color:var(--blue); border-color:var(--blue); font-weight:600; }
+article { display:grid; grid-template-columns:200px minmax(0,1fr); gap:32px; padding:36px 0; border-bottom:1px solid var(--line); scroll-margin-top:0; }
+.about h2 { margin:0 0 6px; font-size:21px; line-height:1.35; font-weight:600; }
+.about p { margin:0; }
+.about .need { margin-top:8px; font-size:14px; color:var(--soft); }
+svg { display:block; width:100%; max-width:200px; margin-top:18px; overflow:visible; }
+.seg { stroke:var(--ink); stroke-width:1.5; fill:none; } .cut { stroke:color-mix(in srgb, var(--red) 45%, white); stroke-width:7; fill:none; }
+.curve { stroke:var(--blue); stroke-width:2.2; fill:none; } .approx { stroke:var(--orange); stroke-width:2; fill:none; stroke-dasharray:5 4; }
+.new { fill:var(--blue); } .old { fill:var(--orange); }
+.code { position:relative; background:var(--code); border-left:3px solid var(--line); min-width:0; }
+article:target .code { border-color:var(--orange); background:#fffaf0; }
+pre { margin:0; padding:54px 20px 18px; overflow-x:auto; font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; tab-size:4; }
+button { position:absolute; top:10px; right:10px; font:inherit; font-size:14px; line-height:1; padding:9px 16px;
+  color:#fff; background:var(--blue); border:0; border-radius:4px; cursor:pointer; }
+button:hover { background:#005a8d; } button:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
+button.ok { background:var(--green); }
+.k,.kn,.kc,.kt,.ow { color:#0b5c8f; font-weight:600; } .nf { color:#8a4b00; font-weight:600; }
+.c1,.cm,.sd { color:#5c7a5c; } .s1,.s2 { color:#9a3b00; } .mi,.mf { color:#7a3e9d; } .cp,.cpf { color:#7a3e9d; } .nb,.bp { color:#0b5c8f; }
+.cell { fill:var(--blue-fill); stroke:var(--blue); } .cell.hot { fill:var(--orange-fill); stroke:var(--orange); }
+.cell.ok { fill:var(--green-fill); stroke:var(--green); } .link { stroke:var(--ink); stroke-width:1.5; fill:none; }
+svg text { font-size:13px; text-anchor:middle; fill:var(--ink); }
+@media (max-width:860px) {
+  .top div { padding:22px 16px 20px; } .top h1 { font-size:24px; }
+  .page { grid-template-columns:minmax(0,1fr); gap:0; padding:0 16px 80px; }
+  nav { position:sticky; z-index:2; flex-direction:row; overflow-x:auto; gap:18px; padding:10px 0; background:#fff; border-bottom:1px solid var(--line); }
+  nav a { white-space:nowrap; border:0; padding:4px 0; border-bottom:3px solid transparent; }
+  nav a.on { border-color:var(--blue); }
+  article { grid-template-columns:minmax(0,1fr); gap:16px; padding:26px 0; scroll-margin-top:50px; }
+  svg { max-width:240px; } pre { font-size:13px; padding:52px 14px 16px; }
+}
+
+/* ---------- 首页 ---------- */
+/* title.woff2 是思源宋体（SIL OFL 1.1）的子集，只含标题用到的字。改标题后重新生成，命令见 build.py 开头 */
+@font-face { font-family:"Lixiang Title"; src:url(title.woff2) format("woff2"); }
+:root { --serif:"Lixiang Title","Source Han Serif SC","Noto Serif SC","Songti SC",serif; }
+.hero { position:relative; overflow:hidden; background:var(--blue); color:#fff; }
+.hero .in { max-width:1120px; margin:0 auto; padding:0 24px; min-height:600px; display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); align-items:center; }
+.hero .words { position:relative; z-index:1; padding:56px 0; max-width:none; margin:0; }
+.hero .mark { width:172px; margin:0 0 18px -6px; }
+.hero h1 { font:400 68px/1.15 var(--serif); letter-spacing:.04em; margin:0; }
+.hero .words p { font-size:19px; margin:20px 0 0; max-width:none; }
+.hero .words .src { font:400 16px/1.7 var(--serif); margin-top:44px; opacity:.9; }
+.hero .src span { margin-left:-.5em; }
+.stage { position:relative; align-self:stretch; min-height:600px; }
+.stage svg { position:absolute; inset:0; width:100%; height:100%; max-width:none; margin:0; overflow:visible; }
+.stage .ring { fill:#fff; fill-opacity:.085; stroke:#fff; stroke-opacity:.5; stroke-width:1.2; }
+.stage .walk { fill:none; stroke:#fff; stroke-width:3; stroke-linejoin:round; stroke-linecap:round; }
+.stage .from { fill:var(--orange); } .stage .goal { fill:#fff; }
+.knob { position:absolute; left:0; right:0; bottom:34px; display:grid; grid-template-columns:auto minmax(0,260px) auto 1fr; gap:14px; align-items:center; font-size:15px; }
+.knob p { grid-column:1/-1; margin:0; opacity:.9; }
+.knob output { justify-self:end; font:400 40px/1 var(--serif); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.knob output small { font:inherit; font-size:20px; margin-left:6px; }
+.knob input { -webkit-appearance:none; appearance:none; width:100%; height:32px; margin:0; background:none; cursor:grab; }
+.knob input::-webkit-slider-runnable-track { height:2px; background:rgba(255,255,255,.6); }
+.knob input::-moz-range-track { height:2px; background:rgba(255,255,255,.6); }
+.knob input::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:22px; margin-top:-10px; border-radius:50%; background:var(--orange); border:2px solid #fff; }
+.knob input::-moz-range-thumb { width:18px; height:18px; border-radius:50%; background:var(--orange); border:2px solid #fff; }
+.knob input:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+.atlas { max-width:1120px; margin:0 auto; padding:72px 24px 40px; }
+.atlas header { display:flex; align-items:baseline; gap:20px; margin-bottom:26px; flex-wrap:wrap; }
+.atlas h2 { font:400 34px/1.2 var(--serif); margin:0; } .atlas header p { margin:0; color:var(--soft); }
+.atlas ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--line); border-left:1px solid var(--line); }
+.atlas.three ul { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.atlas a { display:flex; flex-direction:column; height:100%; padding:26px 24px 20px; color:var(--ink); text-decoration:none; border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+.atlas a svg { width:100%; max-width:200px; height:76px; margin:0 0 22px; }
+.atlas a span { margin-top:auto; font-size:17px; }
+.atlas a:hover { background:#f2f7fa; } .atlas a:hover span { color:var(--blue); }
+.atlas a:focus-visible { outline:3px solid var(--orange); outline-offset:-3px; }
+@media (max-width:860px) {
+  .hero .in { grid-template-columns:minmax(0,1fr); padding:0 16px; min-height:0; }
+  .hero .words { padding:44px 0 0; } .hero .mark { width:120px; margin-bottom:10px; } .hero h1 { font-size:50px; } .hero .words p { font-size:17px; margin-top:14px; } .hero .words .src { margin-top:18px; }
+  .stage { min-height:430px; } .knob { bottom:24px; gap:10px; grid-template-columns:auto minmax(0,1fr) auto auto; } .knob output { font-size:30px; }
+  .atlas { padding:48px 16px 16px; } .atlas ul, .atlas.three ul { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .atlas a { padding:18px 14px 14px; } .atlas a svg { height:60px; margin-bottom:14px; } .atlas a span { font-size:16px; }
+}
+
+/* 书的页面顶上的“××讲义”返回链接 */
+.crumb { margin: 0 0 4px; font-size: 14px; }
+.crumb a { color: inherit; opacity: .8; }
