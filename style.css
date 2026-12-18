@@ -128,7 +128,7 @@ svg text { font-size:13px; text-anchor:middle; fill:var(--ink); }
 .grid a span { margin-top:auto; font-size:17px; font-weight:500; }
 .grid a:hover { transform:translateY(-3px); box-shadow:0 10px 26px rgba(22,50,74,.10); border-color:transparent; } .grid a:hover span { color:var(--blue); }
 .grid a:focus-visible, .chips a:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
-.brand { vertical-align:-.12em; }  /* 宽高写在 SVG 里（em），跟着字号缩放 */
+.brand { display:inline-block; width:4.025em; height:1em; max-width:none; margin:0; vertical-align:-.12em; }  /* 盖过上面通用的 svg 规则；宽高跟着字号缩放 */
 .hero h1 .brand { font-size:1.05em; }
 .foot { text-align:center; color:var(--soft); font-size:14px; padding:0 0 40px; }
 @media (max-width:860px) {
