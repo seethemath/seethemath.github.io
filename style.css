@@ -107,11 +107,14 @@ svg text { font-size:13px; text-anchor:middle; fill:var(--ink); }
   text-decoration:none; box-shadow:0 4px 14px rgba(230,159,0,.35); transition:transform .15s, box-shadow .15s; }
 .cta:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(230,159,0,.4); }
 .cta:focus-visible { outline:3px solid var(--navy); outline-offset:3px; }
-.faces { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px 12px; }
+.youth .feature { grid-template-columns:minmax(0,7fr) minmax(0,4fr); }
+.cover img { display:block; width:100%; height:auto; border-radius:10px; box-shadow:0 14px 34px rgba(22,50,74,.28); transform:rotate(1.5deg); transition:transform .25s; }
+.cover:hover img { transform:rotate(0) translateY(-4px); }
+.faces { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:10px 8px; margin-top:30px; max-width:560px; }
 .faces figure { margin:0; text-align:center; }
-.faces img { width:100%; max-width:96px; aspect-ratio:1; border-radius:50%; background:#fff; box-shadow:0 3px 10px rgba(22,50,74,.12); transition:transform .2s; }
+.faces img { width:100%; max-width:60px; aspect-ratio:1; border-radius:50%; background:#fff; box-shadow:0 3px 10px rgba(22,50,74,.12); transition:transform .2s; }
 .faces figure:hover img { transform:translateY(-4px) rotate(-3deg); }
-.faces figcaption { margin-top:6px; font-size:14px; color:var(--soft); }
+.faces figcaption { margin-top:4px; font-size:13px; color:var(--soft); }
 .chips { list-style:none; margin:22px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
 .chips a { display:flex; flex-direction:column; gap:2px; height:100%; padding:16px 18px; border-radius:14px; background:#fff; border:1px solid var(--line);
   color:var(--ink); text-decoration:none; transition:transform .15s, box-shadow .15s, border-color .15s; }
@@ -134,6 +137,6 @@ svg text { font-size:13px; text-anchor:middle; fill:var(--ink); }
 @media (max-width:860px) {
   .shelf { padding:0 16px 48px; } .tabs { top:-22px; gap:4px; } .tabs button { padding:11px 14px; font-size:15px; }
   .youth .feature { grid-template-columns:minmax(0,1fr); padding:28px 22px; gap:26px; } .youth h2 { font-size:36px; } .youth h2 span { font-size:21px; }
-  .faces { grid-template-columns:repeat(4,minmax(0,1fr)); } .chips { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .faces { grid-template-columns:repeat(4,minmax(0,1fr)); } .cover { max-width:300px; margin:0 auto; } .chips { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (max-width:480px) { .chips { grid-template-columns:minmax(0,1fr); } }
