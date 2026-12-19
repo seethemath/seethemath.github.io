@@ -140,3 +140,38 @@ svg text { font-size:13px; text-anchor:middle; fill:var(--ink); }
   .faces { grid-template-columns:repeat(4,minmax(0,1fr)); } .cover { max-width:300px; margin:0 auto; } .chips { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (max-width:480px) { .chips { grid-template-columns:minmax(0,1fr); } }
+
+/* 支持我们：网址/support/ */
+.foot a { color:inherit; }
+.sup { max-width:860px; margin:0 auto; padding:10px 24px 40px; }
+.sup section { padding:26px 0 8px; border-bottom:1px solid #e6e9ee; }
+.sup section:last-child { border-bottom:0; }
+.sup h2 { font-size:21px; margin:0 0 12px; color:var(--navy); }
+.sup p { line-height:1.8; margin:0 0 12px; }
+.sup a { color:var(--blue); }
+.help, .treats, .wall, .fixes { list-style:none; padding:0; margin:0; }
+.help li { padding:10px 0 10px 14px; border-left:3px solid var(--blue-fill); margin:0 0 10px; line-height:1.7; }
+.help b { display:block; color:var(--navy); }
+.treats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:6px 0 18px; }
+.treats li { border:1px solid #e6e9ee; border-radius:12px; padding:14px 12px; text-align:center; }
+.treats img { width:64px; height:64px; display:block; margin:0 auto 6px; }
+.treats b { display:block; font-size:17px; }
+.treats span { display:block; color:var(--orange); font-weight:600; margin:2px 0; }
+.treats small { color:var(--soft); }
+.qr { margin:0 auto; text-align:center; }
+.qr img { width:220px; max-width:70%; border-radius:12px; border:1px solid #e6e9ee; }
+.qr figcaption { color:var(--soft); font-size:14px; margin-top:8px; line-height:1.7; }
+.soon, .empty { color:var(--soft); }
+.goal { margin:0 0 16px; } .goal p { margin:0 0 6px; }
+.bar { height:10px; background:#eef1f5; border-radius:6px; overflow:hidden; }
+.bar i { display:block; height:100%; background:var(--green); }
+.goal .num { text-align:right; color:var(--soft); font-size:14px; }
+.sup table { width:100%; border-collapse:collapse; font-size:15px; }
+.sup th, .sup td { padding:8px 6px; border-bottom:1px solid #eef1f5; text-align:left; }
+.sup td:nth-child(n+3), .sup th:nth-child(n+3) { text-align:right; }
+.sup tfoot td { font-weight:600; border-bottom:0; }
+.wall { display:flex; flex-wrap:wrap; gap:8px; }
+.wall li { background:var(--blue-fill); color:var(--navy); padding:4px 12px; border-radius:14px; }
+.fixes li { padding:6px 0; line-height:1.7; }
+.fixes small { color:var(--soft); margin-left:8px; }
+@media (max-width:860px) { .treats { grid-template-columns:1fr; } }
