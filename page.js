@@ -18,3 +18,16 @@ const mark = () => {
   links.forEach((a, i) => a.classList.toggle("on", i === k));
 };
 addEventListener("scroll", mark, { passive: true }); addEventListener("load", mark); mark();
+// 目录比屏幕长（桌面竖排、手机横排）时，让当前一项留在目录的可见范围里
+const nav = document.querySelector("nav");
+let shown = -1;
+const keep = () => {
+  const k = links.findIndex(a => a.classList.contains("on"));
+  if (k < 0 || k === shown) return;
+  shown = k;
+  const a = links[k], wide = nav.scrollWidth > nav.clientWidth;
+  const [pos, size, view, at] = wide ? [a.offsetLeft, a.offsetWidth, nav.clientWidth, nav.scrollLeft]
+                                     : [a.offsetTop, a.offsetHeight, nav.clientHeight, nav.scrollTop];
+  if (pos < at + 40 || pos + size > at + view - 40) nav[wide ? "scrollLeft" : "scrollTop"] = pos - view / 2;
+};
+addEventListener("scroll", keep, { passive: true }); addEventListener("load", keep); keep();
