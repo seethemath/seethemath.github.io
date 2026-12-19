@@ -196,7 +196,7 @@ svg text.wt { font-size:10px; fill:var(--soft); paint-order:stroke; stroke:#fff;
 .help, .treats, .wall, .fixes { list-style:none; padding:0; margin:0; }
 .help li { padding:10px 0 10px 14px; border-left:3px solid var(--blue-fill); margin:0 0 10px; line-height:1.7; }
 .help b { display:block; color:var(--navy); }
-.treats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:6px 0 18px; }
+.treats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:6px 0 18px; }
 .treats li { border:1px solid #e6e9ee; border-radius:12px; padding:14px 12px; text-align:center; }
 .treats img { width:64px; height:64px; display:block; margin:0 auto 6px; }
 .treats b { display:block; font-size:17px; }
