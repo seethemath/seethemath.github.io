@@ -27,7 +27,7 @@ article { display:grid; grid-template-columns:200px minmax(0,1fr); gap:32px; pad
 /* 每章开头：章名和引导语 */
 .chap { padding:44px 0 6px; border-bottom:1px solid var(--line); }
 .chap h2 { margin:0 0 8px; font-size:24px; line-height:1.35; font-weight:600; color:var(--navy); }
-.chap p { margin:0 0 22px; color:#3d4852; max-width:46em; }
+.chap p { margin:0 0 22px; color:#3d4852; }
 svg { display:block; width:100%; max-width:200px; margin-top:18px; overflow:visible; }
 .seg { stroke:var(--ink); stroke-width:1.5; fill:none; } .cut { stroke:color-mix(in srgb, var(--red) 45%, white); stroke-width:7; fill:none; }
 .curve { stroke:var(--blue); stroke-width:2.2; fill:none; } .approx { stroke:var(--orange); stroke-width:2; fill:none; stroke-dasharray:5 4; }
@@ -174,7 +174,7 @@ svg text.wt { font-size:10px; fill:var(--soft); paint-order:stroke; stroke:#fff;
 .panel .roadmap { margin:4px 0 10px; }
 .chg { margin:34px 0 0; }
 .chg h3 { margin:0 0 6px; font-size:20px; font-weight:600; color:var(--navy); }
-.chg > p { margin:0 0 16px; color:var(--soft); max-width:52em; }
+.chg > p { margin:0 0 16px; color:var(--soft); }
 .brand { display:inline-block; width:4.025em; height:1em; max-width:none; margin:0; vertical-align:-.12em; }  /* 盖过上面通用的 svg 规则；宽高跟着字号缩放 */
 .hero h1 .brand { font-size:1.05em; }
 .foot { text-align:center; color:var(--soft); font-size:14px; padding:0 0 40px; }
