@@ -141,11 +141,24 @@ svg text.wt { font-size:10px; fill:var(--soft); paint-order:stroke; stroke:#fff;
 .youth h2 { margin:0; font:400 46px/1.15 var(--serif); color:var(--navy); }
 .youth h2 span { display:block; font-size:26px; margin-top:10px; color:var(--soft); }
 .slogan { margin:20px 0 14px; font:400 19px/1.6 var(--serif); color:var(--navy); }
-.youth .text > p:not(.kicker):not(.slogan) { margin:0; color:#444; }
-.cta { display:inline-block; margin-top:24px; padding:13px 26px; border-radius:999px; background:var(--orange); color:#fff; font-weight:600;
-  text-decoration:none; box-shadow:0 4px 14px rgba(230,159,0,.35); transition:transform .15s, box-shadow .15s; }
-.cta:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(230,159,0,.4); }
-.cta:focus-visible { outline:3px solid var(--navy); outline-offset:3px; }
+.youth .text > p:not(.kicker):not(.slogan):not(.license) { margin:0; color:#444; }
+.actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:26px; }
+.cta { display:inline-flex; align-items:center; gap:10px; padding:7px 20px 7px 8px; border-radius:14px; text-decoration:none;
+  background:var(--navy); color:#fff; box-shadow:0 6px 16px rgba(22,50,74,.2); transition:transform .18s, box-shadow .18s; }
+.cta svg { flex:none; box-sizing:border-box; width:36px; height:36px; max-width:none; margin:0; padding:3px; border-radius:10px; background:rgba(255,255,255,.1); transition:transform .3s; }  /* max-width、margin 盖过上面通用的 svg 规则 */
+.cta b { display:block; font-size:15px; line-height:1.35; font-weight:600; letter-spacing:.04em; }
+.cta small { display:block; font-size:12px; line-height:1.35; color:rgba(255,255,255,.68); letter-spacing:.02em; }
+.cta:hover { transform:translateY(-2px); box-shadow:0 10px 22px rgba(22,50,74,.28); }
+.cta:hover svg { transform:rotate(-8deg) scale(1.06); }
+.cta:focus-visible { outline:3px solid #B89B64; outline-offset:3px; }
+.cta.gold { background:linear-gradient(160deg,#F1E6D0,#E4D3B2); color:var(--navy); box-shadow:inset 0 0 0 1px rgba(150,120,70,.25), 0 6px 16px rgba(120,95,50,.12); }  /* 香槟金 */
+.cta.gold svg { background:rgba(255,255,255,.45); }
+.cta.gold small { color:#6B5D45; }
+.cta.gold:hover { box-shadow:inset 0 0 0 1px rgba(150,120,70,.4), 0 10px 22px rgba(120,95,50,.2); }
+@media (prefers-reduced-motion:reduce) { .cta, .cta svg { transition:none; } }
+@media (max-width:560px) { .actions .cta { flex:1 1 100%; } }
+.license { margin:12px 0 0; font-size:13px; color:var(--soft); }
+.license a { color:var(--navy); font-weight:600; }
 .youth .feature { grid-template-columns:minmax(0,7fr) minmax(0,4fr); }
 .cover img { display:block; width:100%; height:auto; border-radius:10px; box-shadow:0 14px 34px rgba(22,50,74,.28); transform:rotate(1.5deg); transition:transform .25s; }
 .cover:hover img { transform:rotate(0) translateY(-4px); }
