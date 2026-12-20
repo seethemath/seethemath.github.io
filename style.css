@@ -1,6 +1,6 @@
 :root { --blue:#0072B2; --blue-fill:#DBEBF4; --orange:#E69F00; --orange-fill:#F5D794; --green:#2E8B2E; --green-fill:#BCDABC; --red:#D62828; }
 :root { --ink:#1f2933; --soft:#5f6b76; --line:#dfe4e8; --code:#f5f8fa; --navy:#16324A; --paper:#FBF8F2; }
-/* --blue、--orange 等主色由 build.py 从 common/colors.tex 写入 */
+/* --blue、--orange 等主色由 build.py 从 common/brand/colors.tex 写入 */
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }

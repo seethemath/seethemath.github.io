@@ -1,4 +1,4 @@
-// 首页的山谷：W 是起点（单位圆坐标），K 是条件数，都来自 opt/anim/ch02_zigzag.py 的 uv(Q0) 和 KAPPA。
+// 首页的山谷：W 是起点（单位圆坐标），K 是条件数，和讲义第 2 章之字形的例子用同一组数。
 // 路线现场计算，每一步都走到该方向的最低点。
 const W=[0.9698284,-0.2437885], K=21.597605, svg=document.querySelector(".stage svg"), knob=document.querySelector("#flat"), out=document.querySelector("output");
 const NS="http://www.w3.org/2000/svg", add=(t,c)=>{const e=document.createElementNS(NS,t);e.setAttribute("class",c);svg.append(e);return e;};
