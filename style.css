@@ -135,13 +135,13 @@ svg text.wt { font-size:10px; fill:var(--soft); paint-order:stroke; stroke:#fff;
 .panel { animation:fade .25s ease; } @keyframes fade { from { opacity:0; transform:translateY(6px); } }
 @media (prefers-reduced-motion:reduce) { .panel { animation:none; } }
 /* 少年军师系列 */
-.youth .feature { display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:40px; align-items:center;
+.shaonian .feature { display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:40px; align-items:center;
   background:var(--paper); border-radius:20px; padding:44px 48px; border:1px solid #efe7d8; }
 .kicker { margin:0 0 10px; color:var(--orange); font-weight:600; font-size:15px; }
-.youth h2 { margin:0; font:400 46px/1.15 var(--serif); color:var(--navy); }
-.youth h2 span { display:block; font-size:26px; margin-top:10px; color:var(--soft); }
+.shaonian h2 { margin:0; font:400 46px/1.15 var(--serif); color:var(--navy); }
+.shaonian h2 span { display:block; font-size:26px; margin-top:10px; color:var(--soft); }
 .slogan { margin:20px 0 14px; font:400 19px/1.6 var(--serif); color:var(--navy); }
-.youth .text > p:not(.kicker):not(.slogan):not(.license) { margin:0; color:#444; }
+.shaonian .text > p:not(.kicker):not(.slogan):not(.license) { margin:0; color:#444; }
 .actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:26px; }
 .cta { display:inline-flex; align-items:center; gap:10px; padding:7px 20px 7px 8px; border-radius:14px; text-decoration:none;
   background:var(--navy); color:#fff; box-shadow:0 6px 16px rgba(22,50,74,.2); transition:transform .18s, box-shadow .18s; }
@@ -159,7 +159,8 @@ svg text.wt { font-size:10px; fill:var(--soft); paint-order:stroke; stroke:#fff;
 @media (max-width:560px) { .actions .cta { flex:1 1 100%; } }
 .license { margin:12px 0 0; font-size:13px; color:var(--soft); }
 .license a { color:var(--navy); font-weight:600; }
-.youth .feature { grid-template-columns:minmax(0,7fr) minmax(0,4fr); }
+.shaonian .feature { grid-template-columns:minmax(0,7fr) minmax(0,4fr); }
+.shaonian .feature[id] { scroll-margin-top:24px; }  /* 从书里的网址 /#yunchou 进来时，上方留一点空 */
 .cover img { display:block; width:100%; height:auto; border-radius:10px; box-shadow:0 14px 34px rgba(22,50,74,.28); transform:rotate(1.5deg); transition:transform .25s; }
 .cover:hover img { transform:rotate(0) translateY(-4px); }
 .faces { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:10px 8px; margin-top:30px; max-width:560px; }
@@ -193,7 +194,7 @@ svg text.wt { font-size:10px; fill:var(--soft); paint-order:stroke; stroke:#fff;
 .foot { text-align:center; color:var(--soft); font-size:14px; padding:0 0 40px; }
 @media (max-width:860px) {
   .shelf { padding:0 16px 48px; } .tabs { top:-22px; gap:4px; } .tabs button { padding:11px 14px; font-size:15px; }
-  .youth .feature { grid-template-columns:minmax(0,1fr); padding:28px 22px; gap:26px; } .youth h2 { font-size:36px; } .youth h2 span { font-size:21px; }
+  .shaonian .feature { grid-template-columns:minmax(0,1fr); padding:28px 22px; gap:26px; } .shaonian h2 { font-size:36px; } .shaonian h2 span { font-size:21px; }
   .faces { grid-template-columns:repeat(4,minmax(0,1fr)); } .cover { max-width:300px; margin:0 auto; } .chips { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (max-width:480px) { .chips { grid-template-columns:minmax(0,1fr); } }
