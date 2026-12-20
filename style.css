@@ -237,3 +237,6 @@ svg text.wt { font-size:10px; fill:var(--soft); paint-order:stroke; stroke:#fff;
 .fixes li { padding:6px 0; line-height:1.7; }
 .fixes small { color:var(--soft); margin-left:8px; }
 @media (max-width:860px) { .treats { grid-template-columns:repeat(2,1fr); } }
+
+/* 支持我们页小标题后面的颜文字：不加粗，不在中间断行 */
+.kao{font-weight:400;white-space:nowrap}
