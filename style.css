@@ -103,7 +103,7 @@ svg text.wt { font-size:10px; fill:var(--soft); paint-order:stroke; stroke:#fff;
 .stage .ring { fill:#fff; fill-opacity:.085; stroke:#fff; stroke-opacity:.5; stroke-width:1.2; }
 .stage .walk { fill:none; stroke:#fff; stroke-width:3; stroke-linejoin:round; stroke-linecap:round; }
 .stage .from { fill:var(--orange); } .stage .goal { fill:#fff; }
-.knob { position:absolute; left:0; right:0; bottom:34px; display:grid; grid-template-columns:auto minmax(0,260px) auto 1fr; gap:14px; align-items:center; font-size:15px; }
+.knob { position:absolute; left:0; right:0; bottom:46px; display:grid; grid-template-columns:auto minmax(0,260px) auto 1fr; gap:14px; align-items:center; font-size:15px; }
 .knob p { grid-column:1/-1; margin:0; opacity:.9; }
 .knob output { justify-self:end; font:400 40px/1 var(--serif); font-variant-numeric:tabular-nums; white-space:nowrap; }
 .knob output small { font:inherit; font-size:20px; margin-left:6px; }
@@ -240,3 +240,31 @@ svg text.wt { font-size:10px; fill:var(--soft); paint-order:stroke; stroke:#fff;
 
 /* 支持我们页小标题后面的颜文字：不加粗，不在中间断行 */
 .kao{font-weight:400;white-space:nowrap}
+
+/* 象外：首页标签栏右边的入口、列表页、文章页 */
+.bar-row { position:relative; top:-28px; display:flex; justify-content:space-between; align-items:stretch; gap:12px; } .bar-row .tabs { top:0; }
+.aside { display:flex; align-items:center; gap:12px; padding:8px 22px; background:#fff; border-radius:14px; box-shadow:0 8px 28px rgba(22,50,74,.14); color:var(--navy); text-decoration:none; white-space:nowrap; transition:transform .15s; }
+.aside b { font:400 21px/1 var(--serif); letter-spacing:.1em; } .aside span { font-size:14px; color:var(--soft); }
+.aside:hover { transform:translateY(-2px); } .aside:hover b { color:var(--blue); }
+.aside:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
+.top .xw { margin-top:14px; font:400 40px/1.3 var(--serif); letter-spacing:.1em; } .top .xwq { font:400 17px/1.7 var(--serif); }
+.top.slim div { display:flex; justify-content:space-between; align-items:center; padding-top:16px; padding-bottom:16px; }
+.top.narrow div { max-width:688px; }
+.essays ~ .foot, .essay ~ .foot { max-width:688px; margin:0 auto; padding-left:18px; padding-right:18px; }
+.essays, .essay { max-width:688px; margin:0 auto; padding:36px 24px 64px; }
+.essays .intro { margin:0 0 12px; color:var(--soft); }
+.essays .none { margin:0; padding:26px 0 120px; border-top:1px solid var(--line); }
+.essays ul { list-style:none; margin:0; padding:0; }
+.essays li a { display:block; padding:26px 0; border-top:1px solid var(--line); color:var(--ink); text-decoration:none; }
+.essays time { font-size:14px; color:var(--soft); }
+.essays h2 { margin:4px 0 6px; font:400 30px/1.35 var(--serif); color:var(--navy); } .essays li a:hover h2 { color:var(--blue); }
+.essays li p { margin:0; color:#3d4852; }
+.essay h1 { margin:28px 0 0; font:400 48px/1.3 var(--serif); color:var(--navy); text-align:center; }
+.essay .date { margin:6px 0 44px; text-align:center; font-size:14px; color:var(--soft); }
+.essay p { margin:0 0 1.35em; font-size:17px; line-height:1.95; }
+.essay .quote { margin:2em 0; text-align:center; font-family:var(--serif); font-size:19px; color:var(--navy); }
+.essay .end { margin-top:2.4em; text-align:center; color:var(--soft); }
+.essay .back { margin:3em 0 0; font-size:15px; } .essay .back a { color:var(--blue); text-decoration:none; }
+@media (max-width:960px) { .aside span { display:none; } }
+@media (max-width:780px) { .aside span { display:inline; } .bar-row { top:-22px; flex-direction:column; align-items:flex-start; gap:12px; } .aside { padding:12px 20px; } }
+@media (max-width:860px) { .essays, .essay { padding:24px 18px 48px; } .essay h1 { font-size:40px; } }
