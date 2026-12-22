@@ -247,7 +247,7 @@ svg text.wt { font-size:10px; fill:var(--soft); paint-order:stroke; stroke:#fff;
 .aside b { font-size:16px; line-height:1; font-weight:600; } .aside span { font-size:14px; color:var(--soft); }
 .aside:hover { transform:translateY(-2px); } .aside:hover b { color:var(--blue); }
 .aside:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
-.top .xw { margin-top:14px; font:400 40px/1.3 var(--serif); letter-spacing:.1em; } .top .xwq { font:400 17px/1.7 var(--serif); }
+.top .xw { margin-top:14px; font:400 40px/1.3 var(--serif); letter-spacing:.1em; } .top .xwq { font:400 17px/1.7 var(--serif); } .top .xwq span { margin-left:-.5em; font-size:15px; }
 .top.slim div { display:flex; justify-content:space-between; align-items:center; padding-top:16px; padding-bottom:16px; }
 .top.narrow div { max-width:688px; }
 .essays ~ .foot, .essay ~ .foot { max-width:688px; margin:0 auto; padding-left:18px; padding-right:18px; }
