@@ -86,6 +86,79 @@ svg text.wt { font-size:10px; fill:var(--soft); paint-order:stroke; stroke:#fff;
   .wide { padding:22px 16px 0; } .chap { padding:32px 0 4px; } .chap h2 { font-size:21px; }
 }
 
+/* ---------- 配套工具（tool.js）：验算器的输入框、一步步的矩阵和结论 ---------- */
+.tool { min-width:0; background:#f6f8fb; border:1px solid var(--line); border-radius:14px; padding:18px 20px 20px; }
+article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230,159,0,.18); background:#fffbf2; }
+.tool button { position:static; }
+.tool .ex { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 14px; font-size:14px; color:var(--soft); }
+.tool .chip { padding:6px 13px; color:var(--ink); background:#fff; border:1px solid var(--line); }
+.tool .chip:hover { background:#fff; border-color:var(--blue); color:var(--blue); }
+.tool .chip.on { background:var(--blue-fill); border-color:var(--blue); color:var(--navy); }
+.tool label { display:block; font-size:14px; color:var(--soft); }
+.tool textarea { display:block; width:100%; margin-top:6px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff;
+  color:var(--ink); font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; resize:vertical; }
+.tool textarea:focus { outline:2px solid var(--blue); outline-offset:1px; }
+.tool .go { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:12px 0 0; font-size:13.5px; color:var(--soft); }
+.tool .run { font-size:15px; padding:10px 20px; }
+.tool .out { margin-top:16px; } .tool .out p { margin:8px 0 0; }
+.tool .size, .tool .how { font-size:13.5px; color:var(--soft); } .tool .err { color:var(--red); }
+/* 矩阵一格一格排，放不下就换行；箭头跟着后一个矩阵走。数和字母用衬线体，和讲义里的公式接近 */
+.tool .steps { display:flex; flex-wrap:wrap; align-items:center; gap:30px 0; margin:12px 0 0; padding:2px 0 26px; overflow-x:auto; }
+.tool .unit { display:inline-flex; align-items:center; flex:none; }
+.tool figure { position:relative; margin:0; }
+.tool figcaption { position:absolute; top:100%; left:0; right:0; margin-top:3px; text-align:center; white-space:nowrap; font-size:12.5px; color:var(--soft); }
+.mx, .arr, .tool i, .tool sub, .tool sup, .tool .v, .fr { font-family:"STIX Two Text","Times New Roman",Times,serif; }
+.mx { border-collapse:separate; border-spacing:0; padding:3px 6px; border:solid var(--ink); border-width:0 1.6px; border-radius:12px/50%; }
+.mx td { padding:2px 2px; text-align:center; font-size:17px; line-height:1.45; }
+.mx td span { display:inline-block; min-width:1.5em; padding:0 4px; border-radius:4px; }
+.mx td.cst { border-left:1px solid var(--ink); padding-left:5px; } .mx td:has(+ .cst) { padding-right:5px; }
+.mx .piv span { background:var(--orange-fill); } .mx .fin span { background:var(--green-fill); }
+.mx .elim span { background:color-mix(in srgb, var(--red) 15%, white); color:var(--red); }
+.mx.det { padding:3px 4px; border-radius:0; } .tool .sgn { margin-right:4px; font-size:20px; }
+.fr { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; font-size:.76em; line-height:1.15; }
+.fr b { font-weight:400; padding:0 2px; } .fr b:first-child { border-bottom:1px solid currentColor; }
+.arr { display:inline-grid; grid-template-rows:1fr auto 1fr; justify-items:center; min-width:58px; margin:0 5px; font-size:14.5px; line-height:1.4; white-space:nowrap; }
+.arr span:first-child { align-self:end; } .arr span:last-child { align-self:start; }
+.arr > i { position:relative; display:block; width:100%; margin:3px 0; border-top:1.4px solid var(--ink); }
+.arr > i::after { content:""; position:absolute; right:-1px; top:-4.7px; border:4px solid transparent; border-left:7px solid var(--ink); border-right:0; }
+/* 行列式之间是等号：两条线，没有箭头 */
+.arr.eq { min-width:44px; } .arr.eq > i { height:5px; border-bottom:1.4px solid var(--ink); } .arr.eq > i::after { content:none; }
+.tool sub, .tool sup { font-size:.72em; line-height:0; } .tool .v { font-style:italic; font-weight:700; }
+.tool .res { margin-top:6px; padding-top:10px; border-top:1px solid var(--line); }
+.tool .ans { font-size:17px; } .tool .ans.row { display:flex; align-items:center; gap:8px; margin:10px 0; overflow-x:auto; } .ans.row > span { flex:none; } .tool .eqn { white-space:nowrap; }
+.tag { display:inline-block; margin-right:10px; padding:0 9px; border-radius:6px; font-size:14px; font-weight:600; line-height:1.7; }
+.tag.ok { background:var(--green-fill); border:1px solid var(--green); } .tag.bad { background:color-mix(in srgb, var(--red) 15%, white); border:1px solid var(--red); color:var(--red); }
+/* 可以拖的图（drag.js）。平面图里的线宽按图的单位算 */
+.tool .fig { display:grid; gap:18px 22px; } .tool .fig.two { grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); align-items:start; } .tool .fig.pair { grid-template-columns:1fr 1fr; }
+.tool .fig > div { min-width:0; } .tool .fig .res { border-top:0; margin:0; padding:0; }
+.tool .cap { margin:0 0 6px; font-size:14px; color:var(--soft); } .tool .side > p:first-child { margin-top:0; }
+.plane svg { max-width:none; margin:0; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; user-select:none; -webkit-user-select:none; }
+.plane .gridln { stroke:#e6eaee; stroke-width:1; fill:none; } .plane .axis { stroke:#9aa5b1; stroke-width:1.1; fill:none; }
+.plane .tgrid { stroke:var(--blue); stroke-opacity:.32; stroke-width:1; } .plane .unit0 { fill:none; stroke:var(--soft); stroke-width:1; stroke-dasharray:4 3; }
+.plane .cell1 { fill:var(--orange-fill); fill-opacity:.35; stroke:var(--orange); stroke-opacity:.6; stroke-width:1; }
+.plane .photo { fill:var(--orange-fill); stroke:var(--orange); stroke-width:1.4; stroke-linejoin:round; }
+.plane .cell1.back { fill:#dfe4e8; stroke:#7b8794; } .plane .photo.back { fill:#c3ccd5; stroke:#7b8794; }
+.plane .crush { stroke:var(--red); stroke-width:2.4; } .plane .crushdot { fill:var(--red); }
+.plane .shaft { fill:none; stroke-width:2.6; } .plane .shaft.blue { stroke:var(--blue); } .plane .tipp.blue { fill:var(--blue); }
+.plane .lab { font:15px "STIX Two Text","Times New Roman",Times,serif; paint-order:stroke; stroke:#fff; stroke-width:4px; stroke-linejoin:round; fill:var(--blue); } .plane .lab.rhs { fill:var(--ink); }
+.plane .ln1, .plane .ln2 { stroke:var(--blue); stroke-width:2.2; } .plane .ln2 { stroke-opacity:.5; }
+.plane .allsol { stroke:var(--green); stroke-width:5; stroke-opacity:.45; } .plane .sol { fill:none; stroke:var(--green); stroke-width:2; }
+.plane .span { stroke:var(--blue); stroke-width:6; stroke-opacity:.2; } .plane .route { fill:none; stroke:var(--orange); stroke-width:6; stroke-opacity:.55; stroke-linecap:round; } .plane .routeend { fill:var(--orange); }
+.knob { cursor:grab; touch-action:none; outline:none; } .knob.on { cursor:grabbing; } .knob .hit { fill:transparent; }
+.knob .dot { fill:var(--blue); fill-opacity:.1; stroke:var(--blue); stroke-width:1.5; } .knob.pt .dot { fill:var(--orange); fill-opacity:1; stroke:#fff; stroke-width:2; } .knob.rhs .dot { fill:var(--ink); stroke:var(--ink); } .plane .rhsdot { fill:var(--ink); }
+.knob:hover .hit, .knob.on .hit { fill:var(--orange); fill-opacity:.16; } .knob:focus-visible .hit { fill:none; stroke:var(--orange); stroke-width:2.4; }
+.plane.hit .knob.pt .dot { fill:var(--green); } .plane.hit .knob.rhs .dot { fill:var(--green); stroke:var(--green); fill-opacity:.25; } .plane.hit .rhsdot { fill:var(--green); } .plane.hit .routeend { fill:var(--green); }
+.matin { display:flex; align-items:center; gap:8px; margin:10px 0; font-size:18px; }
+.matin .cells { display:grid; grid-template-columns:58px 58px; gap:6px; padding:5px 9px; border:solid var(--ink); border-width:0 1.6px; border-radius:12px/50%; }
+.matin input { width:100%; padding:5px 2px; border:1px solid var(--line); border-radius:7px; background:#fff; color:var(--ink); text-align:center; font:17px "STIX Two Text","Times New Roman",Times,serif; }
+.matin input:focus { outline:2px solid var(--blue); outline-offset:0; } .matin input.wrong { border-color:var(--red); color:var(--red); outline-color:var(--red); }
+.eqs { display:grid; grid-template-columns:auto 1fr; gap:2px 18px; font-size:15px; } .eqs .l1, .eqs .l2 { padding-left:22px; background:linear-gradient(var(--blue),var(--blue)) 0 50%/15px 2.4px no-repeat; }
+.eqs .l2 { background-image:linear-gradient(color-mix(in srgb, var(--blue) 50%, white),color-mix(in srgb, var(--blue) 50%, white)); } .eqs .yes { color:var(--green); }
+@media (max-width:860px) { .tool .fig.two { grid-template-columns:minmax(0,1fr); } } @media (max-width:560px) { .tool .fig.pair, .eqs { grid-template-columns:minmax(0,1fr); } .eqs > span:nth-child(2) { margin-bottom:6px; } }
+/* 路线图上还没做好的工具：浅色虚线框，不能点 */
+.rmap .box.soon { stroke:#b8c2cc; stroke-dasharray:4 3; } .rmap text.soon { fill:#9aa5b1; } .ln.soon { stroke:#c3ccd5; } .tip.soon { fill:#c3ccd5; }
+@media (max-width:860px) { .tool { padding:14px 14px 16px; } .mx td { font-size:16px; } .mx td span { min-width:1.3em; padding:0 3px; } .arr { min-width:48px; margin:0 3px; } }
+
 /* ---------- 首页 ---------- */
 /* title.woff2 是思源宋体（SIL OFL 1.1）的子集，只含标题用到的字。改标题后重新生成，命令见 build.py 开头 */
 @font-face { font-family:"Lixiang Title"; src:url(title.woff2) format("woff2"); }

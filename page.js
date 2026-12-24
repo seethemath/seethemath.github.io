@@ -1,4 +1,4 @@
-for (const b of document.querySelectorAll("button")) b.onclick = async () => {
+for (const b of document.querySelectorAll(".code > button")) b.onclick = async () => {
   const text = b.parentElement.querySelector("code").textContent;
   let ok = false;
   try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
