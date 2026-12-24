@@ -163,10 +163,10 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 
 /* ---------- 首页 ---------- */
 /* title.woff2 是思源宋体（SIL OFL 1.1）的子集，只含标题用到的字。改标题后重新生成，命令见 build.py 开头 */
-@font-face { font-family:"Lixiang Title"; src:url(title.woff2) format("woff2"); }
+@font-face { font-family:"Lixiang Title"; src:url(title.woff2?v=68bbf076) format("woff2"); }
 /* 书名和封面用同样的字：寒蝉拙楷、朱雀仿宋（SIL OFL 1.1）的子集 */
-@font-face { font-family:"Lixiang Book"; src:url(book.woff2) format("woff2"); }
-@font-face { font-family:"Lixiang Sub"; src:url(sub.woff2) format("woff2"); }
+@font-face { font-family:"Lixiang Book"; src:url(book.woff2?v=b9b829bd) format("woff2"); }
+@font-face { font-family:"Lixiang Sub"; src:url(sub.woff2?v=cdea4ff3) format("woff2"); }
 :root { --serif:"Lixiang Title","Source Han Serif SC","Noto Serif SC","Songti SC",serif; }
 .hero { position:relative; overflow:hidden; background:var(--navy); color:#fff; }
 .hero .in { max-width:1120px; margin:0 auto; padding:0 24px; min-height:540px; display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); align-items:center; }
@@ -218,7 +218,7 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 .kicker { margin:0 0 10px; color:var(--orange); font-weight:600; font-size:15px; }
 .shaonian h2 { margin:0; font:400 54px/1.15 "Lixiang Book",var(--serif); letter-spacing:-.12em; text-indent:-.05em; color:var(--navy); }
 .shaonian h2 span { display:block; font:400 27px/1.3 "Lixiang Sub",var(--serif); letter-spacing:0; text-indent:0; margin-top:8px; color:var(--soft); }
-.slogan { margin:20px 0 14px; font:400 19px/1.6 var(--serif); color:var(--navy); }
+.slogan { margin:18px 0 14px; font:400 20px/1.6 "Lixiang Sub",var(--serif); color:var(--navy); }
 .shaonian .text > p:not(.kicker):not(.slogan):not(.license) { margin:0; color:#444; }
 .actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:26px; }
 .cta { display:inline-flex; align-items:center; gap:10px; padding:7px 20px 7px 8px; border-radius:14px; text-decoration:none;
