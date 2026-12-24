@@ -12,14 +12,16 @@ body { margin:0; color:var(--ink); background:#fff; font:16px/1.7 "Source Han Sa
 .top p { margin:6px 0 0; opacity:.88; }
 .top a { color:#fff; text-decoration:none; } .top .home { font-size:15px; opacity:.88; } .top .home:hover { text-decoration:underline; }
 .top .mark { width:34px; margin:0 8px 0 0; display:inline-block; vertical-align:middle; }
-.page { max-width:1120px; margin:0 auto; padding:0 24px 120px; display:grid; grid-template-columns:148px minmax(0,1fr); gap:40px; }
+.page { max-width:1120px; margin:0 auto; padding:0 24px 120px; display:grid; grid-template-columns:216px minmax(0,1fr); gap:32px; }
 nav { position:sticky; top:0; align-self:start; max-height:100vh; overflow-y:auto; padding:36px 0 24px; display:flex; flex-direction:column; gap:1px; }
-nav a { color:var(--soft); text-decoration:none; padding:3px 0 3px 12px; border-left:3px solid var(--line); line-height:1.5; }
+nav a { font-size:15px; color:var(--soft); text-decoration:none; padding:3px 0 3px 12px; border-left:3px solid var(--line); line-height:1.5; }
 nav p { margin:16px 0 4px; font-size:13px; font-weight:600; color:var(--navy); } nav p:first-child { margin-top:0; }
 nav a:hover { color:var(--navy); }
 nav a.on { color:var(--navy); border-color:var(--orange); font-weight:600; }
 article { display:grid; grid-template-columns:200px minmax(0,1fr); gap:32px; padding:36px 0; border-bottom:1px solid var(--line); scroll-margin-top:0; }
 .about h3 { margin:0 0 6px; font-size:21px; line-height:1.35; font-weight:600; }
+.no { margin-right:.5em; color:var(--soft); font-weight:400; font-variant-numeric:tabular-nums; } nav .no { font-size:.88em; }  /* 附录里的编号，如 A.2.1 */
+.about h3 .no { display:block; margin:0; font-size:15px; }
 .about p { margin:0; }
 .about .need { margin-top:8px; font-size:14px; color:var(--soft); }
 .rel { margin-top:8px; font-size:13.5px; line-height:1.6; color:var(--soft); } .rel span { display:block; }
