@@ -181,19 +181,18 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 
 /* ---------- 首页 ---------- */
 /* title.woff2 是思源宋体（SIL OFL 1.1）的子集，只含用到的字，由 build.py 的 web_fonts() 自动裁剪 */
-@font-face { font-family:"Lixiang Title"; src:url(title.woff2?v=add8892b) format("woff2"); }
+@font-face { font-family:"Lixiang Title"; src:url(title.woff2?v=541c9c9a) format("woff2"); }
 /* 书名和封面用同样的字：寒蝉拙楷、朱雀仿宋（SIL OFL 1.1）的子集 */
 @font-face { font-family:"Lixiang Book"; src:url(book.woff2?v=74d02e89) format("woff2"); }
 @font-face { font-family:"Lixiang Sub"; src:url(sub.woff2?v=8dde37a5) format("woff2"); }
 :root { --serif:"Lixiang Title","Source Han Serif SC","Noto Serif SC","Songti SC",serif; }
 .hero { position:relative; overflow:hidden; background:var(--navy); color:#fff; }
-.hero .in { max-width:1120px; margin:0 auto; padding:40px 24px 68px; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:24px; }
+.hero .in { max-width:1120px; margin:0 auto; padding:24px 24px 50px; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:24px; }
 .hero .words { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:26px; align-items:center; max-width:none; margin:0; }
 .hero .mark { width:112px; grid-row:1/3; margin:0 0 0 -4px; }
 .hero h1 { font:400 54px/1.15 var(--serif); letter-spacing:.04em; margin:0; align-self:end; }
 .hero .words p { font-size:18px; margin:8px 0 0; max-width:none; align-self:start; }
-.hero .src { font:400 16px/1.7 var(--serif); margin:0; opacity:.9; }
-.hero .src span { margin-left:-.5em; }
+.leaf { display:block; margin:-10px; } .leaf img { display:block; width:210px; height:auto; }  /* 引文：一件泥金写本，图由 leaf.py 画，四周 10 像素是留给影子的 */
 /* 课程标签开头的主图：左边是问题和控件，右边是 home.js 画的图。底色和讲义封面一样由深到浅；图里只用白色细线，橙色只给一条线 */
 .band { display:grid; grid-template-columns:minmax(0,10fr) minmax(0,11fr); grid-template-areas:"bt pic" "bc pic"; align-items:center; margin:0 0 22px; border-radius:18px; overflow:hidden;
   color:#fff; background:linear-gradient(180deg,#1f4262,#4e7292); box-shadow:0 10px 28px rgba(22,50,74,.16); }
@@ -226,8 +225,8 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 .band .out small { display:block; margin-top:6px; max-width:27em; font-size:13px; line-height:1.6; color:rgba(255,255,255,.78); text-wrap:pretty; }
 @media (max-width:860px) {
   .hero .in { grid-template-columns:minmax(0,1fr); padding:26px 16px 52px; } .hero .words { column-gap:16px; } .hero .mark { width:76px; margin-left:-2px; }
-  .hero h1 { font-size:38px; } .hero .words p { font-size:15px; margin-top:6px; }
-  .hero .in { gap:14px; } .hero .src { font-size:14px; opacity:.85; } .hero .src br { display:none; } .hero .src span { margin-left:0; }  /* 引文排成一行，放在标语下面 */
+  .hero h1 { font-size:38px; } .hero .words p { font-size:min(15px, calc((100vw - 124px) / 14.2)); margin-top:6px; }
+  .hero .in { gap:18px; } .leaf { margin:-6px; } .leaf img { width:100%; max-width:400px; }  /* 引文换成横的一条，放在标语下面 */
   .band { grid-template-columns:minmax(0,1fr); grid-template-areas:"bt" "pic" "bc"; } .band .bt { padding:22px 18px 0; } .band .bc { padding:4px 18px 20px; }
   /* 主图上的问题在手机上要一行放下：最长 15 个字（build.py 里有检查），字号按屏幕的宽度算 */
   .band h3 { font-size:min(20px, calc((100vw - 68px) / 15.3)); letter-spacing:0; text-wrap:balance; } .band .bt p { font-size:14px; margin-top:8px; } .band .pic { -webkit-mask-image:none; mask-image:none; } .ctl { max-width:none; } .band .out { min-height:0; }
@@ -278,15 +277,15 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 @media (max-width:560px) { .actions .cta { flex:1 1 100%; } }
 .license { margin:12px 0 0; font-size:13px; color:var(--soft); }
 .license a { color:var(--navy); font-weight:600; }
-.shaonian .feature { grid-template-columns:minmax(0,7fr) minmax(0,4fr); }
+.shaonian .feature { grid-template-columns:minmax(0,1fr) 284px; gap:56px; }
 .shaonian .feature[id] { scroll-margin-top:24px; }  /* 从书里的网址 /#yunchou 进来时，上方留一点空 */
 .cover img { display:block; width:100%; height:auto; border-radius:10px; box-shadow:0 14px 34px rgba(22,50,74,.28); transform:rotate(1.5deg); transition:transform .25s; }
 .cover:hover img { transform:rotate(0) translateY(-4px); }
-.faces { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:10px 8px; margin-top:30px; max-width:560px; }
+.faces { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:10px 12px; }
 .faces figure { margin:0; text-align:center; }
-.faces img { width:100%; max-width:60px; aspect-ratio:1; border-radius:50%; background:#fff; box-shadow:0 3px 10px rgba(22,50,74,.12); transition:transform .2s; }
+.faces img { display:block; width:100%; max-width:52px; margin:0 auto; aspect-ratio:1; border-radius:50%; background:#fff; box-shadow:0 3px 10px rgba(22,50,74,.12); transition:transform .2s; }
 .faces figure:hover img { transform:translateY(-4px) rotate(-3deg); }
-.faces figcaption { margin-top:4px; font-size:13px; color:var(--soft); }
+.faces figcaption { margin-top:5px; font-size:12px; line-height:1.4; color:var(--soft); }
 /* 标题后面的小牌子：选读、正在审校 */
 .lecture h2 em, .rextra h3 em { font-style:normal; font-size:13px; font-weight:400; line-height:1.5; padding:2px 10px; border-radius:999px; color:var(--navy); box-shadow:inset 0 0 0 1px rgba(22,50,74,.35); vertical-align:middle; }
 .rextra h3 em { margin-left:10px; }
@@ -301,7 +300,7 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 @media (max-width:860px) {
   .shelf { padding:0 16px 48px; } .tabs { top:-22px; gap:4px; } .tabs button { padding:11px 14px; font-size:15px; }
   .shaonian .feature { grid-template-columns:minmax(0,1fr); padding:28px 22px; gap:26px; } .shaonian h2 { font-size:43px; } .shaonian h2 span { font-size:22px; }
-  .faces { grid-template-columns:repeat(4,minmax(0,1fr)); } .cover { max-width:300px; margin:0 auto; } .lecture { padding:24px 22px 22px; } .lecture h2 { font-size:26px; }
+  .cover { max-width:250px; margin:0 auto; } .lecture { padding:24px 22px 22px; } .lecture h2 { font-size:26px; }
 }
 
 /* 支持我们：网址/support/ */
@@ -375,8 +374,18 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 @media (max-width:860px) { .essays, .essay { padding:24px 18px 48px; } .essay h1 { font-size:40px; } }
 
 /* 给运筹社出道题：首页的入口条、网址/chuti/ */
-.ask-us { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 18px; margin-top:22px; padding:18px 22px; border-radius:14px; background:var(--paper); border:1px solid #efe7d8; color:var(--ink); text-decoration:none; transition:transform .15s, box-shadow .15s; }
+.ask-us { position:relative; display:flex; align-items:center; justify-content:space-between; gap:18px 32px; margin-top:22px; padding:18px 22px; border-radius:14px; background:var(--paper); border:1px solid #efe7d8; color:var(--ink); text-decoration:none; transition:transform .15s, box-shadow .15s; }
 .ask-us b { font-size:17px; font-weight:600; color:var(--navy); } .ask-us span { color:var(--soft); font-size:15px; }
+.ask-us .say-what { display:flex; flex-direction:column; gap:4px; } .quiz-card .faces { flex:0 0 500px; } .faces.one { flex:0 0 52px; grid-template-columns:1fr; }
+.faces { position:relative; } .faces svg { display:block; width:52px; max-width:none; margin:0 auto; border-radius:50%; box-shadow:0 3px 10px rgba(22,50,74,.12); transition:transform .2s; } .faces figure:hover svg { transform:translateY(-4px) rotate(-3deg); }
+/* 划过头像时冒出来的聊天框，位置由 home.js 算；尖角一直对着头像 */
+.bubble { position:absolute; bottom:calc(100% + 10px); left:0; z-index:5; width:max-content; max-width:none; padding:8px 14px; border-radius:14px; background:#fff; border:1px solid #e3dccd; box-shadow:0 8px 22px rgba(22,50,74,.16);
+  color:var(--navy); font-size:14px; line-height:1.5; white-space:nowrap; pointer-events:none; opacity:0; transform:translateY(6px) scale(.96); transform-origin:var(--tip,50%) 100%; transition:opacity .16s, transform .16s; }
+.ask-us .bubble { color:var(--navy); font-size:14px; } .bubble.on { opacity:1; transform:none; }
+.bubble::after { content:""; position:absolute; left:var(--tip,50%); bottom:-6px; width:10px; height:10px; margin-left:-5px; background:#fff; border:solid #e3dccd; border-width:0 1px 1px 0; transform:rotate(45deg); }
+@media (max-width:860px) { .quiz-card { flex-direction:column; align-items:stretch; } .quiz-card .faces { flex:none; gap:10px 6px; } }
+@media (max-width:560px) { .quiz-card .faces { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media (prefers-reduced-motion:reduce) { .bubble { transition:none; transform:none; } }
 .ask-us:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(22,50,74,.10); } .ask-us:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
 .asks { list-style:none; margin:6px 0 24px; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
 .asks li { display:flex; gap:16px; padding:20px; border:1px solid #e6e9ee; border-radius:14px; }

@@ -152,3 +152,22 @@ const LX = {
   };
   document.querySelectorAll(".band[data-pic]").forEach(band => PIC[band.dataset.pic](band, band.querySelector("svg"), band.querySelector(".out")));
 }
+
+// 招新小测和出题两张卡片：划过头像冒出一个聊天框，每次换一句（话在 figure 的 data-say 里，用 | 隔开，由 build.py 的 SAYINGS 写进来）。
+// 手机上没有“划过”，改成点头像冒出来，再点别处就收起；点头像以外的地方照常进小测、去出题
+document.querySelectorAll(".ask-us .faces").forEach(box => {
+  const bubble = document.createElement("span"), card = box.closest(".ask-us"), touch = matchMedia("(hover:none)"); let now = null;
+  bubble.className = "bubble"; bubble.setAttribute("aria-hidden", "true"); box.append(bubble);
+  const hide = () => { bubble.classList.remove("on"); now = null; };
+  const show = fig => {
+    const says = fig.dataset.say.split("|"), n = +(fig.dataset.n || 0); fig.dataset.n = (n + 1) % says.length; now = fig; bubble.textContent = says[n];
+    // 聊天框居中对着头像；会伸出卡片时往里挪，尖角仍然对着头像
+    const mid = fig.offsetLeft + fig.offsetWidth / 2, w = bubble.offsetWidth, start = box.offsetLeft, left = Math.max(8 - start, Math.min(card.clientWidth - start - w - 8, mid - w / 2));
+    bubble.style.left = left + "px"; bubble.style.bottom = box.clientHeight - fig.offsetTop + 10 + "px"; bubble.style.setProperty("--tip", mid - left + "px"); bubble.classList.add("on");
+  };
+  box.querySelectorAll("figure").forEach(fig => {
+    fig.addEventListener("mouseenter", () => { if (!touch.matches) show(fig); }); fig.addEventListener("mouseleave", () => { if (!touch.matches) hide(); });
+    fig.addEventListener("click", e => { if (touch.matches) { e.preventDefault(); show(fig); } });
+  });
+  document.addEventListener("click", e => { if (now && !now.contains(e.target)) hide(); });
+});
