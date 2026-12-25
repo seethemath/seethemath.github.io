@@ -475,7 +475,7 @@ dialog.tu .guan { padding:10px 14px; line-height:1; color:var(--soft); backgroun
 .rnext .cta { color:#fff; } .rnext .cta.gold { color:var(--navy); } .rhome .cta { color:#fff; }
 .reader ~ .foot, .rhome ~ .foot { padding:0 18px 40px; }
 @media (max-width:860px) {
-  .rhome { grid-template-columns:minmax(0,1fr); padding:24px 16px 48px; gap:24px; } .pai { position:static; grid-row:2; max-width:380px; width:100%; margin:0 auto; }
+  .rhome { grid-template-columns:minmax(0,1fr); padding:24px 16px 48px; gap:24px; } .pai { position:relative; top:0; grid-row:2; max-width:380px; width:100%; margin:0 auto; }  /* 不再吸在顶上；仍要 relative，挂绳是照它定位的 */
   .rtoc a { grid-template-columns:4.6em minmax(0,1fr) auto; padding:14px 4px; gap:8px; } .rtoc span { font-size:16px; }
   .reader { padding:10px 0 48px; } .pg { margin-bottom:8px; border-left:0; border-right:0; border-radius:0; box-shadow:none; }
   .rend { padding:0 16px; } .seal { padding:18px; gap:16px; } .seal .zhang { width:68px; } .seal .zhang b { font-size:27px; } .rnext .cta { flex:1 1 100%; }
