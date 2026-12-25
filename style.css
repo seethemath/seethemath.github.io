@@ -10,8 +10,20 @@ body { margin:0; color:var(--ink); background:#fff; font:16px/1.7 "Source Han Sa
 .top div { max-width:1120px; margin:0 auto; padding:30px 24px 26px; }
 .top h1 { margin:0; font-size:30px; line-height:1.3; font-weight:600; }
 .top p { margin:6px 0 0; opacity:.88; }
-.top a { color:#fff; text-decoration:none; } .top .home { font-size:15px; opacity:.88; } .top .home:hover { text-decoration:underline; } .top .home span { margin-left:.4em; }  /* 署名后面的“首页”两个字 */
+.top a { color:#fff; text-decoration:none; }
 .top .mark { width:34px; margin:0 8px 0 0; display:inline-block; vertical-align:middle; }
+/* 顶栏里能点的地方做成小药丸：一圈细边，上沿一道高光，底下一点投影；鼠标移上去亮起来、浮起一点，边变成金色。
+   .crumbs 是书名上面那一排，从首页一级一级排过来；.chip.home 是回首页的那一颗，小象放在一个圆里，署名后面一道细线再写“首页” */
+.top .crumbs { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin:0 0 14px; } .top .crumbs i { font-style:normal; font-size:16px; opacity:.45; }
+.top .chip { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:5px 16px; border-radius:999px; font-size:14px; line-height:1.2; letter-spacing:.03em; white-space:nowrap;
+  background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.07)); box-shadow:inset 0 0 0 1px rgba(255,255,255,.26), inset 0 1px 0 rgba(255,255,255,.22), 0 2px 6px rgba(6,18,30,.3);
+  transition:transform .15s, background .15s, box-shadow .15s; }
+.top .chip:hover { transform:translateY(-1px); background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.13)); box-shadow:inset 0 0 0 1px rgba(246,198,91,.9), 0 6px 14px rgba(6,18,30,.38); }
+.top .chip:active { transform:none; box-shadow:inset 0 0 0 1px rgba(246,198,91,.9); } .top .chip:focus-visible { outline:3px solid #F2AE1C; outline-offset:2px; }
+.top .chip.home { padding-left:5px; } .top .chip .mark { width:26px; margin:0; padding:2px; border-radius:50%; background:rgba(255,255,255,.14); } .top .chip .brand { font-size:15px; }
+.top .chip.home span { margin-left:1px; padding-left:9px; border-left:1px solid rgba(255,255,255,.32); font-weight:600; }
+.top .chip > svg:not(.mark):not(.brand) { flex:none; width:18px; height:18px; max-width:none; margin:0 0 0 -4px; opacity:.9; }  /* max-width、margin 盖过通用的 svg 规则 */
+@media (prefers-reduced-motion:reduce) { .top .chip { transition:none; } }
 .page { max-width:1120px; margin:0 auto; padding:0 24px 120px; display:grid; grid-template-columns:216px minmax(0,1fr); gap:32px; }
 nav { position:sticky; top:0; align-self:start; max-height:100vh; overflow-y:auto; padding:36px 0 24px; display:flex; flex-direction:column; gap:1px; }
 nav a { font-size:15px; color:var(--soft); text-decoration:none; padding:3px 0 3px 12px; border-left:3px solid var(--line); line-height:1.5; }
@@ -321,7 +333,7 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 .aside:hover { transform:translateY(-2px); } .aside:hover b { color:var(--blue); }
 .aside:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
 .top .xw { margin-top:14px; font:400 40px/1.3 var(--serif); letter-spacing:.1em; } .top .xwq { font:400 17px/1.7 var(--serif); } .top .xwq span { margin-left:-.5em; font-size:15px; }
-.top.slim div { display:flex; justify-content:space-between; align-items:center; padding-top:16px; padding-bottom:16px; }
+.top.slim div { display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:13px; padding-bottom:13px; }
 .top.narrow div { max-width:688px; }
 .essays ~ .foot, .essay ~ .foot { max-width:688px; margin:0 auto; padding-left:18px; padding-right:18px; }
 .essays, .essay { max-width:688px; margin:0 auto; padding:36px 24px 64px; }
