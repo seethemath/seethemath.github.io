@@ -199,8 +199,8 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
   color:#fff; background:linear-gradient(180deg,#1f4262,#4e7292); box-shadow:0 10px 28px rgba(22,50,74,.16); }
 .band .bt { grid-area:bt; align-self:end; padding:30px 0 0 36px; } .band .bc { grid-area:bc; align-self:start; padding:16px 0 28px 36px; }
 .band h3 { margin:0; font:400 31px/1.3 var(--serif); letter-spacing:.02em; }
-.band .bt p { margin:12px 0 0; max-width:27em; font-size:15px; line-height:1.75; color:rgba(255,255,255,.86); }
-.band .pic { grid-area:pic; display:block; width:100%; height:auto; max-width:none; margin:0; touch-action:pan-y; user-select:none; -webkit-user-select:none;
+.band .bt p { margin:12px 0 0; max-width:27em; font-size:15px; line-height:1.75; color:rgba(255,255,255,.86); text-wrap:pretty; }
+.band .pic { grid-area:pic; display:block; width:100%; height:auto; max-width:none; margin:0; overflow:hidden; touch-action:pan-y; user-select:none; -webkit-user-select:none;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%); mask-image:linear-gradient(90deg,transparent,#000 9%); }
 .pic .wl { fill:none; stroke:#fff; stroke-opacity:.5; stroke-width:1; } .pic .wl.dim { stroke-opacity:.2; } .pic .wl.strong { stroke-opacity:.9; stroke-width:1.5; }
 .pic .wl.dash { stroke-dasharray:4 4; stroke-opacity:.45; } .pic .wl.fillw { fill:#fff; fill-opacity:.06; } .pic .wl.thick { stroke-opacity:.9; stroke-width:3; stroke-linecap:round; }
@@ -208,7 +208,7 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 .pic .gold { fill:none; stroke:#F2AE1C; stroke-width:2.6; stroke-linejoin:round; stroke-linecap:round; } .pic .gold.thin { stroke-width:1.6; } .pic .gdot { fill:#F2AE1C; } .pic .wdot { fill:#fff; }
 .pic .grip { fill:#fff; fill-opacity:.16; stroke:#fff; stroke-width:1.5; cursor:grab; touch-action:none; outline:none; } .pic .grip:hover, .pic .grip.on { fill:#F2AE1C; fill-opacity:.5; } .pic .grip.on { cursor:grabbing; }
 .pic .grip:focus-visible { stroke:#F2AE1C; stroke-width:3; }
-.pic .lab { fill:#fff; fill-opacity:.82; font-size:13px; } .pic .lab.mono { font-variant-numeric:tabular-nums; fill-opacity:.95; font-size:14px; }
+.pic .lab { fill:#fff; fill-opacity:.82; font-size:13px; } .pic .lab.end { text-anchor:end; }  /* 图里的字默认居中对齐（见上面 svg text 的规则），靠右对齐的加 end */ .pic .lab.mono { font-variant-numeric:tabular-nums; fill-opacity:.95; font-size:14px; }
 .ctl { display:flex; align-items:center; gap:12px; max-width:300px; font-size:14px; }
 .ctl input { flex:1; min-width:0; -webkit-appearance:none; appearance:none; height:32px; margin:0; background:none; cursor:grab; }
 .ctl input::-webkit-slider-runnable-track { height:2px; background:rgba(255,255,255,.6); }
@@ -223,13 +223,16 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 .pick button:focus-visible, .band .again:focus-visible { outline:2px solid #F2AE1C; outline-offset:2px; }
 .band .out { margin:12px 0 0; min-height:74px; font-size:15px; }
 .band .out b { margin:0 3px; font:400 38px/1 var(--serif); font-variant-numeric:tabular-nums; }
-.band .out small { display:block; margin-top:6px; max-width:27em; font-size:13px; line-height:1.6; color:rgba(255,255,255,.78); }
+.band .out small { display:block; margin-top:6px; max-width:27em; font-size:13px; line-height:1.6; color:rgba(255,255,255,.78); text-wrap:pretty; }
 @media (max-width:860px) {
   .hero .in { grid-template-columns:minmax(0,1fr); padding:26px 16px 52px; } .hero .words { column-gap:16px; } .hero .mark { width:76px; margin-left:-2px; }
-  .hero h1 { font-size:38px; } .hero .words p { font-size:15px; margin-top:6px; } .hero .src { display:none; }
+  .hero h1 { font-size:38px; } .hero .words p { font-size:15px; margin-top:6px; }
+  .hero .in { gap:14px; } .hero .src { font-size:14px; opacity:.85; } .hero .src br { display:none; } .hero .src span { margin-left:0; }  /* 引文排成一行，放在标语下面 */
   .band { grid-template-columns:minmax(0,1fr); grid-template-areas:"bt" "pic" "bc"; } .band .bt { padding:22px 18px 0; } .band .bc { padding:4px 18px 20px; }
-  .band h3 { font-size:24px; } .band .bt p { font-size:14px; margin-top:8px; } .band .pic { -webkit-mask-image:none; mask-image:none; } .ctl { max-width:none; } .band .out { min-height:0; }
+  /* 主图上的问题在手机上要一行放下：最长 15 个字（build.py 里有检查），字号按屏幕的宽度算 */
+  .band h3 { font-size:min(20px, calc((100vw - 68px) / 15.3)); letter-spacing:0; text-wrap:balance; } .band .bt p { font-size:14px; margin-top:8px; } .band .pic { -webkit-mask-image:none; mask-image:none; } .ctl { max-width:none; } .band .out { min-height:0; }
 }
+@media (max-width:560px) { .pic .lab, .pic .lab.mono { font-size:19px; } }  /* 手机上整张图缩小了，图里的小字放大一些才看得清 */
 
 /* 书的页面顶上的“××讲义”返回链接 */
 .crumb { margin: 0 0 4px; font-size: 14px; }

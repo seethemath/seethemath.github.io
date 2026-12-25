@@ -20,22 +20,22 @@ const LX = {
   },
   // L 层的满二叉查找树：一共几个数；最底层第 j 片叶子（从 0 数）按大小排第几
   tree: (L, j) => ({ n: 2 ** L - 1, rank: 2 * j + 1 }),
-  // 洛伦兹的天气模型，四阶龙格-库塔法，步长 H。两条路的起点只差 10 的 -k 次方（只差在 x 上）；
-  // 返回第一条路走过的点 a、第二条路分开以后的点 b、在第几步分开（相距超过 FAR）、分开以前一起绕了几圈（z 每到一次顶算一圈）
-  H: .005, FAR: 2, START: null,
+  // 洛伦兹的天气模型，四阶龙格-库塔法，步长 H，一共算 STEPS 步。两条路的起点只差 10 的 -k 次方（只差在 x 上）；
+  // 返回第一条路走过的点 a、第二条路分开以后的点 b、在第几步分开（相距超过 FAR）、分开以前 x 起伏了几次（|x| 每到一次顶算一次）
+  H: .005, FAR: 2, STEPS: 4700, START: null,
   lorenz(k) {
     const f = p => [10 * (p[1] - p[0]), p[0] * (28 - p[2]) - p[1], p[0] * p[1] - 8 / 3 * p[2]], h = LX.H;
     const ad = (p, d, s) => [p[0] + s * d[0], p[1] + s * d[1], p[2] + s * d[2]];
     const step = p => { const k1 = f(p), k2 = f(ad(p, k1, h / 2)), k3 = f(ad(p, k2, h / 2)), k4 = f(ad(p, k3, h)); return p.map((v, i) => v + h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i])); };
-    if (!LX.START) { let s = [1, 1, 20]; for (let i = 0; i < 8500; i++) s = step(s); LX.START = s; }   // 先走一段，落到“蝴蝶”上；这个起点每准十倍，同路的圈数都稳稳多出两三圈
-    let a = LX.START, b = [a[0] + +("1e-" + k), a[1], a[2]], A = [a], B = [], sep = 0, loops = 0;
-    for (let i = 1; i <= 12000 && (!sep || i <= sep + 1300); i++) {
+    if (!LX.START) { let s = [1, 1, 20]; for (let i = 0; i < 8500; i++) s = step(s); LX.START = s; }   // 先走一段，落到模型平常活动的范围里；这个起点每准十倍，一样的起伏都稳稳多出几次
+    let a = LX.START, b = [a[0] + +("1e-" + k), a[1], a[2]], A = [a], B = [], sep = 0, bumps = 0;
+    for (let i = 1; i <= LX.STEPS; i++) {
       a = step(a); b = step(b); A.push(a);
-      if (!sep && i > 1 && A[i - 1][2] > A[i - 2][2] && A[i - 1][2] > a[2]) loops++;
+      if (!sep && i > 1 && Math.abs(A[i - 1][0]) > Math.abs(A[i - 2][0]) && Math.abs(A[i - 1][0]) > Math.abs(a[0])) bumps++;
       if (!sep && Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) > LX.FAR) sep = i;
       if (sep) B.push(b);
     }
-    return { a: A, b: B, sep, loops };
+    return { a: A, b: B, sep, bumps };
   },
 };
 
@@ -72,9 +72,9 @@ const LX = {
       const to = (x, y) => [O[0] + U * x, O[1] - U * y], img = (x, y) => to(M.a[0] * x + M.b[0] * y, M.a[1] * x + M.b[1] * y);
       const grid = el(svg, "path", { class: "wl dim" }); el(svg, "circle", { class: "wl dash", cx: O[0], cy: O[1], r: U });
       const oval = el(svg, "polyline", { class: "wl strong" }), axis = el(svg, "line", { class: "gold" }), tip = el(svg, "circle", { class: "gdot", r: 5 });
-      el(svg, "path", { class: "wl strong", d: "M470 258q-8 19 0 38M552 258q8 19 0 38" }); el(svg, "text", { class: "lab", x: 452, y: 282, "text-anchor": "end" }, "矩阵");
-      const cells = [[492, 272], [532, 272], [492, 292], [532, 292]].map(([x, y]) => el(svg, "text", { class: "lab mono", x, y, "text-anchor": "middle" }));
-      const arrow = (key, name) => ({ key, line: el(svg, "path", { class: "wl arrow" }), tag: el(svg, "text", { class: "lab", "text-anchor": "middle" }, name),
+      el(svg, "path", { class: "wl strong", d: "M438 256q-8 21 0 42M556 256q8 21 0 42" }); el(svg, "text", { class: "lab end", x: 418, y: 283 }, "矩阵");
+      const cells = [[468, 272], [526, 272], [468, 294], [526, 294]].map(([x, y]) => el(svg, "text", { class: "lab mono", x, y }));
+      const arrow = (key, name) => ({ key, line: el(svg, "path", { class: "wl arrow" }), tag: el(svg, "text", { class: "lab" }, name),
         grip: el(svg, "circle", { class: "grip", r: 12, tabindex: 0, role: "slider", "aria-label": `矩阵的${name}，拖动或按方向键来改` }) });
       const arrows = [arrow("a", "第一列"), arrow("b", "第二列")];
       const draw = () => {
@@ -90,7 +90,7 @@ const LX = {
         }
         [M.a[0], M.b[0], M.a[1], M.b[1]].forEach((v, i) => cells[i].textContent = num(v));
         out.innerHTML = Math.abs(s.det) < .05 ? `面积变成 <b>0</b><small>两列在一条直线上，整个平面被压成一条线。</small>`
-          : `面积变成 <b>${num(Math.abs(s.det))}</b> 倍<small>最长的方向拉到 ${num(s.top)} 倍${s.det < 0 ? "；两列换了左右，图形翻了面" : ""}。</small>`;
+          : `面积变成 <b>${num(Math.abs(s.det))}</b> 倍<small>最长的方向拉到 ${num(s.top)} 倍${s.det < 0 ? "；图形翻了面" : ""}。</small>`;
       };
       const move = (o, x, y) => { M[o.key] = [Math.max(-3.2, Math.min(3.2, Math.round(x * 10) / 10)), Math.max(-2.6, Math.min(2.6, Math.round(y * 10) / 10))]; draw(); };
       for (const o of arrows) {
@@ -103,7 +103,7 @@ const LX = {
       band.querySelector(".again").onclick = () => { reset(); draw(); };
       reset(); draw();
     },
-    // 数据结构：滑块加数据，在图上移动换一个要找的数。树画在一个“穹顶”上，和封面一样；最下面一条线是把同样的数排成一排
+    // 数据结构：滑块加数据，在图上移动换一个要找的数。树画在一个“穹顶”上，和封面一样；底下一条线是把同样的数排成一排
     jiegou(band, svg, out) {
       const slider = band.querySelector("input"), X0 = 40, X1 = 530, Y = 298;
       const back = el(svg, "path", { class: "wl dim" }), front = el(svg, "path", { class: "wl" }), dots = el(svg, "g");
@@ -122,24 +122,30 @@ const LX = {
         const j = Math.min(2 ** (L - 1) - 1, Math.floor(where * 2 ** (L - 1))), p = []; for (let k = L - 1, i = j; k >= 0; k--, i >>= 1) p.unshift(pos(k, i));
         road.setAttribute("points", pts(p)); set(leaf, { cx: p[L - 1][0], cy: p[L - 1][1] }); set(root, { cx: p[0][0], cy: p[0][1] });
         const t = LX.tree(L, j), x = X0 + (X1 - X0) * t.rank / t.n; row.setAttribute("x2", x); mark.setAttribute("cx", x);
-        out.innerHTML = `<b>${t.n}</b> 个数，顺着树只比 <b>${L}</b> 次<small>排成一排（最下面那条线）从头找，这个数要比 ${t.rank} 次。</small>`;
+        out.innerHTML = `<b>${t.n}</b> 个数，顺着树只比 <b>${L}</b> 次<small>排成一排（底下的线）从头找，要比 ${t.rank} 次。</small>`;
       };
       const pick = e => { const [x, y] = here(svg, e); let best = 0, far = 1e9; for (let j = 0; j < 2 ** (L - 1); j++) { const p = pos(L - 1, j), d = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (d < far) { far = d; best = j; } } where = (best + .5) / 2 ** (L - 1); draw(); };
       svg.onpointerdown = pick; svg.onpointermove = e => { if (e.pointerType === "mouse" || e.buttons) pick(e); };
       slider.oninput = draw; draw();
     },
-    // 数学建模：同一个模型算两遍，滑块让两个起点差得更少。白点是起点，橙点是橙线的终点；白线的终点画成空心圈
+    // 数学建模：同一个模型算两遍，画 x 随时间的变化，从左往右。只画分开前后的一小段（分开以前 BEFORE 步、一共 SPAN 步），这样看得清一条线怎样变成两条；
+    // 滑块让两个起点差得更少，读数里“一样的起伏”就更多。白点是起点（起点不在这一段里就不画），橙点是橙线的终点；白线的终点画成空心圈
     jianmo(band, svg, out) {
-      const slider = band.querySelector("input"), xy = p => [285 + p[0] * 10.5, 296 - p[2] * 5.7];
+      const slider = band.querySelector("input"), BEFORE = 1000, SPAN = 1500, EVERY = 2, Y = v => 156 - 6.3 * v;
       const gap = ["", "十分之一", "百分之一", "千分之一", "万分之一", "十万分之一", "百万分之一", "千万分之一", "一亿分之一"];
-      const both = el(svg, "polyline", { class: "wl strong" }), one = el(svg, "polyline", { class: "wl" }), two = el(svg, "polyline", { class: "gold thin" });
-      const d0 = el(svg, "circle", { class: "wdot", r: 4 }), d1 = el(svg, "circle", { class: "wl strong", r: 4 }), d2 = el(svg, "circle", { class: "gdot", r: 5 });
+      el(svg, "line", { class: "wl dim", x1: 26, y1: Y(0), x2: 544, y2: Y(0) }); el(svg, "text", { class: "lab end", x: 544, y: 304 }, "时间 →");
+      const fork = el(svg, "line", { class: "wl dash", y1: 34, y2: 286 }), tag = el(svg, "text", { class: "lab", y: 22 }, "从这里分开");
+      const one = el(svg, "polyline", { class: "wl strong" }), two = el(svg, "polyline", { class: "gold" }), both = el(svg, "polyline", { class: "wl strong" });
+      const d0 = el(svg, "circle", { class: "wdot", r: 4.5 }), d1 = el(svg, "circle", { class: "wl strong", r: 4.5 }), d2 = el(svg, "circle", { class: "gdot", r: 5.5 });
       const put = (e, p) => set(e, { cx: p[0].toFixed(1), cy: p[1].toFixed(1) });
       const draw = () => {
-        const k = +slider.value, r = LX.lorenz(k), A = r.a.map(xy), B = r.b.map(xy);
-        both.setAttribute("points", pts(A.slice(0, r.sep + 1))); one.setAttribute("points", pts(A.slice(r.sep))); two.setAttribute("points", pts(B));
-        put(d0, A[0]); put(d1, A[A.length - 1]); put(d2, B[B.length - 1]);
-        out.innerHTML = `一起绕了 <b>${r.loops}</b> 圈，然后分开<small>两个起点只差${gap[k]}。起点每准十倍，大约只多同路三圈。</small>`;
+        const k = +slider.value, r = LX.lorenz(k), lo = Math.max(0, r.sep - BEFORE), hi = lo + SPAN, X = i => 26 + 518 * (i - lo) / SPAN;
+        const at = (list, from) => (i => [X(i), Y(list[i - from][0])]);
+        const some = (a, b, xy) => { const p = []; for (let i = a; i < b; i += EVERY) p.push(xy(i)); p.push(xy(b)); return pts(p); };   // 每隔几步取一个点，最后一个点一定取
+        both.setAttribute("points", some(lo, r.sep, at(r.a, 0))); one.setAttribute("points", some(r.sep, hi, at(r.a, 0))); two.setAttribute("points", some(r.sep, hi, at(r.b, r.sep)));
+        d0.style.display = lo ? "none" : ""; put(d0, at(r.a, 0)(lo)); put(d1, at(r.a, 0)(hi)); put(d2, at(r.b, r.sep)(hi));
+        set(fork, { x1: X(r.sep), x2: X(r.sep) }); tag.setAttribute("x", Math.max(62, Math.min(506, X(r.sep))));
+        out.innerHTML = `前 <b>${r.bumps}</b> 次起伏一模一样<small>两个起点只差${gap[k]}，后面还是各走各的。</small>`;
       };
       slider.oninput = draw; draw();
     },
