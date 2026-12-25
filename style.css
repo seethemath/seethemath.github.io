@@ -77,6 +77,7 @@ svg text.wt { font-size:10px; fill:var(--soft); paint-order:stroke; stroke:#fff;
 /* 代码页、工具页页头下面的说明条：这一页是讲义的附录 */
 .role { list-style:none; margin:0 0 30px; padding:16px 22px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 30px;
   background:var(--paper); border:1px solid #efe7d8; border-radius:14px; font-size:15px; line-height:1.6; color:#444; }
+.role a { color:var(--blue); text-decoration:none; } .role a:hover { text-decoration:underline; }
 .role b { display:block; font-size:13px; font-weight:600; color:var(--orange); }
 @media (max-width:860px) { .role { grid-template-columns:minmax(0,1fr); margin-bottom:22px; } }
 .roadmap { margin:0 0 8px; }
@@ -179,40 +180,56 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 @media (max-width:860px) { .tool { padding:14px 14px 16px; } .mx td { font-size:16px; } .mx td span { min-width:1.3em; padding:0 3px; } .arr { min-width:48px; margin:0 3px; } }
 
 /* ---------- 首页 ---------- */
-/* title.woff2 是思源宋体（SIL OFL 1.1）的子集，只含标题用到的字。改标题后重新生成，命令见 build.py 开头 */
-@font-face { font-family:"Lixiang Title"; src:url(title.woff2?v=68bbf076) format("woff2"); }
+/* title.woff2 是思源宋体（SIL OFL 1.1）的子集，只含用到的字，由 build.py 的 web_fonts() 自动裁剪 */
+@font-face { font-family:"Lixiang Title"; src:url(title.woff2?v=add8892b) format("woff2"); }
 /* 书名和封面用同样的字：寒蝉拙楷、朱雀仿宋（SIL OFL 1.1）的子集 */
 @font-face { font-family:"Lixiang Book"; src:url(book.woff2?v=74d02e89) format("woff2"); }
 @font-face { font-family:"Lixiang Sub"; src:url(sub.woff2?v=8dde37a5) format("woff2"); }
 :root { --serif:"Lixiang Title","Source Han Serif SC","Noto Serif SC","Songti SC",serif; }
 .hero { position:relative; overflow:hidden; background:var(--navy); color:#fff; }
-.hero .in { max-width:1120px; margin:0 auto; padding:0 24px; min-height:540px; display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); align-items:center; }
-.hero .words { position:relative; z-index:1; padding:56px 0; max-width:none; margin:0; }
-.hero .mark { width:172px; margin:0 0 18px -6px; }
-.hero h1 { font:400 68px/1.15 var(--serif); letter-spacing:.04em; margin:0; }
-.hero .words p { font-size:19px; margin:20px 0 0; max-width:none; }
-.hero .words .src { font:400 16px/1.7 var(--serif); margin-top:44px; opacity:.9; }
+.hero .in { max-width:1120px; margin:0 auto; padding:40px 24px 68px; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:24px; }
+.hero .words { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:26px; align-items:center; max-width:none; margin:0; }
+.hero .mark { width:112px; grid-row:1/3; margin:0 0 0 -4px; }
+.hero h1 { font:400 54px/1.15 var(--serif); letter-spacing:.04em; margin:0; align-self:end; }
+.hero .words p { font-size:18px; margin:8px 0 0; max-width:none; align-self:start; }
+.hero .src { font:400 16px/1.7 var(--serif); margin:0; opacity:.9; }
 .hero .src span { margin-left:-.5em; }
-.stage { position:relative; align-self:stretch; min-height:540px; }
-.stage svg { position:absolute; inset:0; width:100%; height:100%; max-width:none; margin:0; overflow:visible; }
-.stage .ring { fill:#fff; fill-opacity:.085; stroke:#fff; stroke-opacity:.5; stroke-width:1.2; }
-.stage .walk { fill:none; stroke:#fff; stroke-width:3; stroke-linejoin:round; stroke-linecap:round; }
-.stage .from { fill:var(--orange); } .stage .goal { fill:#fff; }
-.knob { position:absolute; left:0; right:0; bottom:46px; display:grid; grid-template-columns:auto minmax(0,260px) auto 1fr; gap:14px; align-items:center; font-size:15px; }
-.knob p { grid-column:1/-1; margin:0; opacity:.9; }
-.knob output { justify-self:end; font:400 40px/1 var(--serif); font-variant-numeric:tabular-nums; white-space:nowrap; }
-.knob output small { font:inherit; font-size:20px; margin-left:6px; }
-.knob input { -webkit-appearance:none; appearance:none; width:100%; height:32px; margin:0; background:none; cursor:grab; }
-.knob input::-webkit-slider-runnable-track { height:2px; background:rgba(255,255,255,.6); }
-.knob input::-moz-range-track { height:2px; background:rgba(255,255,255,.6); }
-.knob input::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:22px; margin-top:-10px; border-radius:50%; background:var(--orange); border:2px solid #fff; }
-.knob input::-moz-range-thumb { width:18px; height:18px; border-radius:50%; background:var(--orange); border:2px solid #fff; }
-.knob input:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+/* 课程标签开头的主图：左边是问题和控件，右边是 home.js 画的图。底色和讲义封面一样由深到浅；图里只用白色细线，橙色只给一条线 */
+.band { display:grid; grid-template-columns:minmax(0,10fr) minmax(0,11fr); grid-template-areas:"bt pic" "bc pic"; align-items:center; margin:0 0 22px; border-radius:18px; overflow:hidden;
+  color:#fff; background:linear-gradient(180deg,#1f4262,#4e7292); box-shadow:0 10px 28px rgba(22,50,74,.16); }
+.band .bt { grid-area:bt; align-self:end; padding:30px 0 0 36px; } .band .bc { grid-area:bc; align-self:start; padding:16px 0 28px 36px; }
+.band h3 { margin:0; font:400 31px/1.3 var(--serif); letter-spacing:.02em; }
+.band .bt p { margin:12px 0 0; max-width:27em; font-size:15px; line-height:1.75; color:rgba(255,255,255,.86); }
+.band .pic { grid-area:pic; display:block; width:100%; height:auto; max-width:none; margin:0; touch-action:pan-y; user-select:none; -webkit-user-select:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%); mask-image:linear-gradient(90deg,transparent,#000 9%); }
+.pic .wl { fill:none; stroke:#fff; stroke-opacity:.5; stroke-width:1; } .pic .wl.dim { stroke-opacity:.2; } .pic .wl.strong { stroke-opacity:.9; stroke-width:1.5; }
+.pic .wl.dash { stroke-dasharray:4 4; stroke-opacity:.45; } .pic .wl.fillw { fill:#fff; fill-opacity:.06; } .pic .wl.thick { stroke-opacity:.9; stroke-width:3; stroke-linecap:round; }
+.pic .wl.arrow { stroke-opacity:1; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.pic .gold { fill:none; stroke:#F2AE1C; stroke-width:2.6; stroke-linejoin:round; stroke-linecap:round; } .pic .gold.thin { stroke-width:1.6; } .pic .gdot { fill:#F2AE1C; } .pic .wdot { fill:#fff; }
+.pic .grip { fill:#fff; fill-opacity:.16; stroke:#fff; stroke-width:1.5; cursor:grab; touch-action:none; outline:none; } .pic .grip:hover, .pic .grip.on { fill:#F2AE1C; fill-opacity:.5; } .pic .grip.on { cursor:grabbing; }
+.pic .grip:focus-visible { stroke:#F2AE1C; stroke-width:3; }
+.pic .lab { fill:#fff; fill-opacity:.82; font-size:13px; } .pic .lab.mono { font-variant-numeric:tabular-nums; fill-opacity:.95; font-size:14px; }
+.ctl { display:flex; align-items:center; gap:12px; max-width:300px; font-size:14px; }
+.ctl input { flex:1; min-width:0; -webkit-appearance:none; appearance:none; height:32px; margin:0; background:none; cursor:grab; }
+.ctl input::-webkit-slider-runnable-track { height:2px; background:rgba(255,255,255,.6); }
+.ctl input::-moz-range-track { height:2px; background:rgba(255,255,255,.6); }
+.ctl input::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:22px; margin-top:-10px; border-radius:50%; background:#F2AE1C; border:2px solid #fff; }
+.ctl input::-moz-range-thumb { width:18px; height:18px; border-radius:50%; background:#F2AE1C; border:2px solid #fff; }
+.ctl input:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+.pick { display:inline-flex; gap:4px; margin-bottom:10px; padding:4px; border-radius:11px; background:rgba(255,255,255,.12); }
+.pick button, .band .again { position:static; font:inherit; font-size:14px; line-height:1; padding:9px 14px; border:0; border-radius:8px; color:#fff; background:none; cursor:pointer; }
+.pick button:hover { background:rgba(255,255,255,.14); } .pick button[aria-pressed=true] { color:var(--navy); background:#fff; font-weight:600; }
+.band .again { box-shadow:inset 0 0 0 1px rgba(255,255,255,.5); } .band .again:hover { background:rgba(255,255,255,.14); }
+.pick button:focus-visible, .band .again:focus-visible { outline:2px solid #F2AE1C; outline-offset:2px; }
+.band .out { margin:12px 0 0; min-height:74px; font-size:15px; }
+.band .out b { margin:0 3px; font:400 38px/1 var(--serif); font-variant-numeric:tabular-nums; }
+.band .out small { display:block; margin-top:6px; max-width:27em; font-size:13px; line-height:1.6; color:rgba(255,255,255,.78); }
 @media (max-width:860px) {
-  .hero .in { grid-template-columns:minmax(0,1fr); padding:0 16px; min-height:0; }
-  .hero .words { padding:44px 0 0; } .hero .mark { width:120px; margin-bottom:10px; } .hero h1 { font-size:50px; } .hero .words p { font-size:17px; margin-top:14px; } .hero .words .src { margin-top:18px; }
-  .stage { min-height:430px; } .knob { bottom:24px; gap:10px; grid-template-columns:auto minmax(0,1fr) auto auto; } .knob output { font-size:30px; }
-    }
+  .hero .in { grid-template-columns:minmax(0,1fr); padding:26px 16px 52px; } .hero .words { column-gap:16px; } .hero .mark { width:76px; margin-left:-2px; }
+  .hero h1 { font-size:38px; } .hero .words p { font-size:15px; margin-top:6px; } .hero .src { display:none; }
+  .band { grid-template-columns:minmax(0,1fr); grid-template-areas:"bt" "pic" "bc"; } .band .bt { padding:22px 18px 0; } .band .bc { padding:4px 18px 20px; }
+  .band h3 { font-size:24px; } .band .bt p { font-size:14px; margin-top:8px; } .band .pic { -webkit-mask-image:none; mask-image:none; } .ctl { max-width:none; } .band .out { min-height:0; }
+}
 
 /* 书的页面顶上的“××讲义”返回链接 */
 .crumb { margin: 0 0 4px; font-size: 14px; }
