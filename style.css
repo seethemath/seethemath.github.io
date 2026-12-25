@@ -402,9 +402,12 @@ svg.ink { position:absolute; width:0; height:0; margin:0; }
 .rhome { max-width:1120px; margin:0 auto; padding:34px 24px 72px; display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:28px 44px; align-items:start; }
 .rstart { grid-column:1 / -1; } .rstart .license { margin-top:14px; }
 .rtoc { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
-.rtoc a { display:grid; grid-template-columns:5.2em minmax(0,1fr) auto; align-items:baseline; gap:12px; padding:15px 10px; border-bottom:1px solid var(--line);
+.rtoc a { display:grid; grid-template-columns:5.2em minmax(0,1fr) auto auto; align-items:baseline; gap:12px; padding:15px 10px; border-bottom:1px solid var(--line);
   color:var(--ink); text-decoration:none; transition:background .15s; }
 .rtoc a:hover { background:#f6f8fb; } .rtoc a:focus-visible { outline:3px solid var(--orange); outline-offset:-3px; }
+/* 每行最右边一个 ›，看得出这一行能点进去（手机上没有鼠标移上去的效果）；鼠标移上去往右挪一点、变深 */
+.rtoc a::after { content:"›"; align-self:center; font-size:22px; line-height:1; color:#b3bcc5; transition:transform .15s, color .15s; }
+.rtoc a:hover::after { transform:translateX(3px); color:var(--navy); }
 .rtoc b { font-weight:600; color:var(--navy); } .rtoc span { font-size:17px; } .rtoc small { font-size:13px; color:var(--soft); }
 .rtoc a.done small::after { content:" · 读完了"; color:var(--seal); }
 .rtoc a.here { background:var(--paper); } .rtoc a.here span::after { content:"读到这里"; margin-left:12px; padding:2px 9px; border-radius:999px; font-size:12px; color:#fff; background:var(--orange); vertical-align:2px; }
@@ -494,7 +497,7 @@ dialog.tu .guan { padding:10px 14px; line-height:1; color:var(--soft); backgroun
 .reader ~ .foot, .rhome ~ .foot { padding:0 18px 40px; }
 @media (max-width:860px) {
   .rhome { grid-template-columns:minmax(0,1fr); padding:24px 16px 48px; gap:24px; } .pai { position:relative; top:0; grid-row:2; max-width:380px; width:100%; margin:0 auto; }  /* 不再吸在顶上；仍要 relative，挂绳是照它定位的 */
-  .rtoc a { grid-template-columns:4.6em minmax(0,1fr) auto; padding:14px 4px; gap:8px; } .rtoc span { font-size:16px; }
+  .rtoc a { grid-template-columns:4.6em minmax(0,1fr) auto auto; padding:14px 4px; gap:8px; } .rtoc span { font-size:16px; }
   .reader { padding:10px 0 48px; } .pg { margin-bottom:8px; border-left:0; border-right:0; border-radius:0; box-shadow:none; }
   .rend { padding:0 16px; } .seal { padding:18px; gap:16px; } .seal .zhang { width:68px; } .seal .zhang b { font-size:27px; } .rnext .cta { flex:1 1 100%; }
 }
