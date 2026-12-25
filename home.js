@@ -1,4 +1,4 @@
-// 首页四门课的主图，每张都能拖。画法和讲义封面一样：白色细线，只有一条橙线是主角。
+// 首页四门课的主图，每张都能拖。画法和讲义封面一样：白色细线，只有一条橙线是主角；橙线从白点出发，走到橙点（规则见 docs/写作/通用规范.md 的“配色”）。
 // 版面在 build.py 的 pic_band()：<section class="band" data-pic="课"> 里有一张 <svg class="pic">、一段读数 <p class="out">，控件各不相同。
 // 算数的部分都在 LX 里，不碰页面；common/tools/check_home_js.py 用 numpy 另算一遍来核对。改了这个文件以后跑一遍。
 const LX = {
@@ -53,13 +53,13 @@ const LX = {
       const say = { gd: ["梯度下降", "每一步都朝最陡的方向走。山谷越扁，越要来回折。"], cg: ["共轭梯度法", "第二步不破坏第一步的成果：两个变量，最多两步。"],
         newton: ["牛顿法", "先把山谷“看”成圆的再走，不管多扁，一步到底。"] };
       const rings = [1.3, 1.05, .8, .6, .4, .2].map(m => [m, el(svg, "ellipse", { class: "wl fillw" })]);
-      const road = el(svg, "polyline", { class: "gold" }), goal = el(svg, "circle", { class: "wdot", r: 4.5, cx, cy }), from = el(svg, "circle", { class: "gdot", r: 6.5 });
+      const road = el(svg, "polyline", { class: "gold" }), from = el(svg, "circle", { class: "wdot", r: 4.5 }), goal = el(svg, "circle", { class: "gdot", r: 6.5 });   // 白点出发，橙点是走到的地方
       let method = "gd";
       const draw = () => {
         const s = slider.value / 100, k = LX.K ** s, a = 100 + 150 * s, b = a / Math.sqrt(k), tilt = -24 * s, r = tilt * Math.PI / 180;
         for (const [m, e] of rings) set(e, { rx: a * m, ry: b * m, transform: `translate(${cx} ${cy}) rotate(${tilt})` });
         const p = LX.walk(k, method).map(q => [cx + a * (q[0] * Math.cos(r) - q[1] * Math.sin(r)), cy + a * (q[0] * Math.sin(r) + q[1] * Math.cos(r))]);
-        road.setAttribute("points", pts(p)); set(from, { cx: p[0][0], cy: p[0][1] });
+        road.setAttribute("points", pts(p)); set(from, { cx: p[0][0], cy: p[0][1] }); set(goal, { cx: p[p.length - 1][0], cy: p[p.length - 1][1] });
         out.innerHTML = `${say[method][0]}走了 <b>${p.length - 1}</b> 步<small>${say[method][1]}</small>`;
       };
       picks.forEach(b => b.onclick = () => { method = b.value; picks.forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
@@ -71,7 +71,7 @@ const LX = {
       const M = {}, reset = () => { M.a = [first[0][0], first[1][0]]; M.b = [first[0][1], first[1][1]]; };
       const to = (x, y) => [O[0] + U * x, O[1] - U * y], img = (x, y) => to(M.a[0] * x + M.b[0] * y, M.a[1] * x + M.b[1] * y);
       const grid = el(svg, "path", { class: "wl dim" }); el(svg, "circle", { class: "wl dash", cx: O[0], cy: O[1], r: U });
-      const oval = el(svg, "polyline", { class: "wl strong" }), axis = el(svg, "line", { class: "gold" }), ends = [el(svg, "circle", { class: "gdot", r: 4.5 }), el(svg, "circle", { class: "gdot", r: 4.5 })];
+      const oval = el(svg, "polyline", { class: "wl strong" }), axis = el(svg, "line", { class: "gold" }), tip = el(svg, "circle", { class: "gdot", r: 5 });
       el(svg, "path", { class: "wl strong", d: "M470 258q-8 19 0 38M552 258q8 19 0 38" }); el(svg, "text", { class: "lab", x: 452, y: 282, "text-anchor": "end" }, "矩阵");
       const cells = [[492, 272], [532, 272], [492, 292], [532, 292]].map(([x, y]) => el(svg, "text", { class: "lab mono", x, y, "text-anchor": "middle" }));
       const arrow = (key, name) => ({ key, line: el(svg, "path", { class: "wl arrow" }), tag: el(svg, "text", { class: "lab", "text-anchor": "middle" }, name),
@@ -82,7 +82,7 @@ const LX = {
         for (let i = -6; i <= 6; i++) d += seg(img(i, -7), img(i, 7)) + seg(img(-7, i), img(7, i));
         grid.setAttribute("d", d); oval.setAttribute("points", pts([...Array(73)].map((_, i) => img(Math.cos(i * Math.PI / 36), Math.sin(i * Math.PI / 36)))));
         const s = LX.stretch(M.a, M.b), t = img(...s.dir), u = img(-s.dir[0], -s.dir[1]);
-        set(axis, { x1: t[0], y1: t[1], x2: u[0], y2: u[1] }); set(ends[0], { cx: t[0], cy: t[1] }); set(ends[1], { cx: u[0], cy: u[1] });
+        set(axis, { x1: t[0], y1: t[1], x2: u[0], y2: u[1] }); set(tip, { cx: t[0], cy: t[1] });
         for (const o of arrows) {
           const v = M[o.key], [x, y] = to(...v), n = Math.hypot(v[0], v[1]) || 1, ux = v[0] / n, uy = -v[1] / n;
           o.line.setAttribute("d", `M${O[0]} ${O[1]}L${x} ${y}M${x - 9 * ux + 5 * uy} ${y - 9 * uy - 5 * ux}L${x} ${y}L${x - 9 * ux - 5 * uy} ${y - 9 * uy + 5 * ux}`);
@@ -99,6 +99,7 @@ const LX = {
         o.grip.onpointermove = e => { if (o.grip.hasPointerCapture(e.pointerId)) { const [x, y] = here(svg, e); move(o, (x - O[0]) / U, (O[1] - y) / U); } };
         o.grip.onkeydown = e => { const d = { ArrowLeft: [-.1, 0], ArrowRight: [.1, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (d) { e.preventDefault(); move(o, M[o.key][0] + d[0], M[o.key][1] + d[1]); } };
       }
+      el(svg, "circle", { class: "wdot", r: 4, cx: O[0], cy: O[1] });   // 和封面一样：白点在中心，橙点在最长方向的一头
       band.querySelector(".again").onclick = () => { reset(); draw(); };
       reset(); draw();
     },
@@ -106,7 +107,7 @@ const LX = {
     jiegou(band, svg, out) {
       const slider = band.querySelector("input"), X0 = 40, X1 = 530, Y = 298;
       const back = el(svg, "path", { class: "wl dim" }), front = el(svg, "path", { class: "wl" }), dots = el(svg, "g");
-      el(svg, "line", { class: "wl", x1: X0, y1: Y, x2: X1, y2: Y }); const row = el(svg, "line", { class: "wl thick", x1: X0, y1: Y, y2: Y }), mark = el(svg, "circle", { class: "wdot", r: 3.5, cy: Y });
+      el(svg, "line", { class: "wl", x1: X0, y1: Y, x2: X1, y2: Y }); const row = el(svg, "line", { class: "wl thick", x1: X0, y1: Y, y2: Y }), mark = el(svg, "circle", { class: "gdot", r: 4, cy: Y });   // 要找的数，和树上的橙点是同一个
       const road = el(svg, "polyline", { class: "gold" }), leaf = el(svg, "circle", { class: "gdot", r: 5 }), root = el(svg, "circle", { class: "wdot", r: 4 });
       let L, where = .19;                              // where：要找的叶子在最底层的位置，0 到 1
       const pos = (k, j) => { const u = L > 1 ? k / (L - 1) : 0, th = 2 * Math.PI * (j + .5) / 2 ** k + .35, r = 232 * u ** .85; return [280 + r * Math.cos(th), 26 + 172 * u ** 1.8 + .27 * r * Math.sin(th), Math.sin(th)]; };
@@ -127,12 +128,12 @@ const LX = {
       svg.onpointerdown = pick; svg.onpointermove = e => { if (e.pointerType === "mouse" || e.buttons) pick(e); };
       slider.oninput = draw; draw();
     },
-    // 数学建模：同一个模型算两遍，滑块让两个起点差得更少
+    // 数学建模：同一个模型算两遍，滑块让两个起点差得更少。白点是起点，橙点是橙线的终点；白线的终点画成空心圈
     jianmo(band, svg, out) {
       const slider = band.querySelector("input"), xy = p => [285 + p[0] * 10.5, 296 - p[2] * 5.7];
       const gap = ["", "十分之一", "百分之一", "千分之一", "万分之一", "十万分之一", "百万分之一", "千万分之一", "一亿分之一"];
       const both = el(svg, "polyline", { class: "wl strong" }), one = el(svg, "polyline", { class: "wl" }), two = el(svg, "polyline", { class: "gold thin" });
-      const d0 = el(svg, "circle", { class: "wdot", r: 4 }), d1 = el(svg, "circle", { class: "wdot", r: 4 }), d2 = el(svg, "circle", { class: "gdot", r: 5 });
+      const d0 = el(svg, "circle", { class: "wdot", r: 4 }), d1 = el(svg, "circle", { class: "wl strong", r: 4 }), d2 = el(svg, "circle", { class: "gdot", r: 5 });
       const put = (e, p) => set(e, { cx: p[0].toFixed(1), cy: p[1].toFixed(1) });
       const draw = () => {
         const k = +slider.value, r = LX.lorenz(k), A = r.a.map(xy), B = r.b.map(xy);
