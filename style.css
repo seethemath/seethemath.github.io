@@ -181,9 +181,9 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 
 /* ---------- 首页 ---------- */
 /* title.woff2 是思源宋体（SIL OFL 1.1）的子集，只含用到的字，由 build.py 的 web_fonts() 自动裁剪 */
-@font-face { font-family:"Lixiang Title"; src:url(title.woff2?v=541c9c9a) format("woff2"); }
+@font-face { font-family:"Lixiang Title"; src:url(title.woff2?v=e7c1dae7) format("woff2"); }
 /* 书名和封面用同样的字：寒蝉拙楷、朱雀仿宋（SIL OFL 1.1）的子集 */
-@font-face { font-family:"Lixiang Book"; src:url(book.woff2?v=74d02e89) format("woff2"); }
+@font-face { font-family:"Lixiang Book"; src:url(book.woff2?v=2bb8f93c) format("woff2"); }
 @font-face { font-family:"Lixiang Sub"; src:url(sub.woff2?v=8dde37a5) format("woff2"); }
 :root { --serif:"Lixiang Title","Source Han Serif SC","Noto Serif SC","Songti SC",serif; }
 .hero { position:relative; overflow:hidden; background:var(--navy); color:#fff; }
@@ -291,7 +291,8 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 .rextra h3 em { margin-left:10px; }
 /* 课程标签：讲义的介绍，带一个进配套代码、工具的按钮 */
 .lecture { background:var(--paper); border:1px solid #efe7d8; border-radius:20px; padding:30px 36px 28px; }
-.lecture h2 { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin:0 0 10px; font-size:30px; line-height:1.3; font-weight:600; color:var(--navy); }
+.lecture h2 { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin:0 0 10px; color:var(--navy); }
+.lecture h2 b { font:400 40px/1.2 "Lixiang Book",var(--serif); letter-spacing:-.08em; text-indent:-.04em; }  /* 和讲义封面的标题同一种字 */
 .lecture p { margin:0; max-width:46em; color:#444; } .lecture .kicker { margin-bottom:4px; color:var(--orange); } .lecture .state { margin-top:12px; font-size:14px; color:var(--soft); }
 .lecture .actions { margin-top:20px; }
 .brand { display:inline-block; width:4.025em; height:1em; max-width:none; margin:0; vertical-align:-.12em; }  /* 盖过上面通用的 svg 规则；宽高跟着字号缩放 */
@@ -300,7 +301,7 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 @media (max-width:860px) {
   .shelf { padding:0 16px 48px; } .tabs { top:-22px; gap:4px; } .tabs button { padding:11px 14px; font-size:15px; }
   .shaonian .feature { grid-template-columns:minmax(0,1fr); padding:28px 22px; gap:26px; } .shaonian h2 { font-size:43px; } .shaonian h2 span { font-size:22px; }
-  .cover { max-width:250px; margin:0 auto; } .lecture { padding:24px 22px 22px; } .lecture h2 { font-size:26px; }
+  .cover { max-width:250px; margin:0 auto; } .lecture { padding:24px 22px 22px; } .lecture h2 b { font-size:34px; }
 }
 
 /* 支持我们：网址/support/ */
@@ -351,15 +352,17 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 .aside b { font-size:16px; line-height:1; font-weight:600; } .aside span { font-size:14px; color:var(--soft); }
 .aside:hover { transform:translateY(-2px); } .aside:hover b { color:var(--blue); }
 .aside:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
-.top .xw { margin-top:14px; font:400 40px/1.3 var(--serif); letter-spacing:.1em; } .top .xwq { font:400 17px/1.7 var(--serif); } .top .xwq span { margin-left:-.5em; font-size:15px; }
+/* “象外”的页头：左边标题和一句话，右边是画成圆扇面的引文（leaf.py 画的，四周 10 像素是留给影子的） */
+.top.xw > div { display:flex; justify-content:space-between; align-items:center; gap:6px; } .top.xw section { flex:none; }
+.top.xw h1 { font:400 52px/1.2 "Lixiang Book",var(--serif); letter-spacing:-.12em; text-indent:-.13em; } .top.xw p { margin-top:4px; white-space:nowrap; }
+.fan { display:block; flex:none; width:232px; height:auto; margin:-10px -10px -10px 0; }
 .top.slim div { display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:13px; padding-bottom:13px; }
 .top.narrow div { max-width:688px; }
 .essays ~ .foot, .essay ~ .foot { max-width:688px; margin:0 auto; padding-left:18px; padding-right:18px; }
 .essays, .essay { max-width:688px; margin:0 auto; padding:36px 24px 64px; }
-.essays .intro { margin:0 0 12px; color:var(--soft); }
-.essays .none { margin:0; padding:26px 0 120px; border-top:1px solid var(--line); }
+.essays .none { margin:0; padding:0 0 120px; }
 .essays ul { list-style:none; margin:0; padding:0; }
-.essays li a { display:block; padding:26px 0; border-top:1px solid var(--line); color:var(--ink); text-decoration:none; }
+.essays li a { display:block; padding:26px 0; border-top:1px solid var(--line); color:var(--ink); text-decoration:none; } .essays li:first-child a { padding-top:0; border-top:0; }
 .essays time { font-size:14px; color:var(--soft); }
 .essays h2 { margin:4px 0 6px; font:400 30px/1.35 var(--serif); color:var(--navy); } .essays li a:hover h2 { color:var(--blue); }
 .essays li p { margin:0; color:#3d4852; }
@@ -371,7 +374,7 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 .essay .back { margin:3em 0 0; font-size:15px; } .essay .back a { color:var(--blue); text-decoration:none; }
 @media (max-width:960px) { .aside span { display:none; } }
 @media (max-width:780px) { .aside span { display:inline; } .bar-row { top:-22px; flex-direction:column; align-items:flex-start; gap:12px; } .aside { padding:12px 20px; } }
-@media (max-width:860px) { .essays, .essay { padding:24px 18px 48px; } .essay h1 { font-size:40px; } }
+@media (max-width:860px) { .essays, .essay { padding:28px 18px 48px; } .essay h1 { font-size:40px; } .top.xw h1 { font-size:46px; } .top.xw p { font-size:15px; } .fan { width:clamp(150px, calc(100vw - 204px), 232px); margin:-6px -8px -6px 0; } }
 
 /* 给运筹社出道题：首页的入口条、网址/chuti/ */
 .ask-us { position:relative; display:flex; align-items:center; justify-content:space-between; gap:18px 32px; margin-top:22px; padding:18px 22px; border-radius:14px; background:var(--paper); border:1px solid #efe7d8; color:var(--ink); text-decoration:none; transition:transform .15s, box-shadow .15s; }
