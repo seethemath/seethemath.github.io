@@ -352,10 +352,10 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 .aside b { font-size:16px; line-height:1; font-weight:600; } .aside span { font-size:14px; color:var(--soft); }
 .aside:hover { transform:translateY(-2px); } .aside:hover b { color:var(--blue); }
 .aside:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
-/* “象外”的页头：左边标题和一句话，右边是画成圆扇面的引文（leaf.py 画的，四周 10 像素是留给影子的） */
+/* “象外”的页头：左边标题和一句话，右边是画成圆扇面的引文（leaf.py 画的，四周 10 像素是留给影子的）。圆扇面的宽度定得让深蓝底和首页一样高，来回点时下沿不跳；手机上窄，放不下那么大，就矮一些 */
 .top.xw > div { display:flex; justify-content:space-between; align-items:center; gap:6px; } .top.xw section { flex:none; }
 .top.xw h1 { font:400 52px/1.2 "Lixiang Book",var(--serif); letter-spacing:-.12em; text-indent:-.13em; } .top.xw p { margin-top:4px; white-space:nowrap; }
-.fan { display:block; flex:none; width:232px; height:auto; margin:-10px -10px -10px 0; }
+.fan { display:block; flex:none; width:229px; height:auto; margin:-10px -10px -10px 0; }
 .top.slim div { display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:13px; padding-bottom:13px; }
 .top.narrow div { max-width:688px; }
 .essays ~ .foot, .essay ~ .foot { max-width:688px; margin:0 auto; padding-left:18px; padding-right:18px; }
@@ -374,7 +374,7 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 .essay .back { margin:3em 0 0; font-size:15px; } .essay .back a { color:var(--blue); text-decoration:none; }
 @media (max-width:960px) { .aside span { display:none; } }
 @media (max-width:780px) { .aside span { display:inline; } .bar-row { top:-22px; flex-direction:column; align-items:flex-start; gap:12px; } .aside { padding:12px 20px; } }
-@media (max-width:860px) { .essays, .essay { padding:28px 18px 48px; } .essay h1 { font-size:40px; } .top.xw h1 { font-size:46px; } .top.xw p { font-size:15px; } .fan { width:clamp(150px, calc(100vw - 204px), 232px); margin:-6px -8px -6px 0; } }
+@media (max-width:860px) { .essays, .essay { padding:28px 18px 48px; } .essay h1 { font-size:40px; } .top.xw h1 { font-size:46px; } .top.xw p { font-size:15px; } .fan { width:clamp(150px, calc(100vw - 204px), 212.6px); margin:-6px -8px -6px 0; } }
 
 /* 给运筹社出道题：首页的入口条、网址/chuti/ */
 .ask-us { position:relative; display:flex; align-items:center; justify-content:space-between; gap:18px 32px; margin-top:22px; padding:18px 22px; border-radius:14px; background:var(--paper); border:1px solid #efe7d8; color:var(--ink); text-decoration:none; transition:transform .15s, box-shadow .15s; }
