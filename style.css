@@ -357,10 +357,10 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 .top.xw h1 { font:400 52px/1.2 "Lixiang Book",var(--serif); letter-spacing:-.12em; text-indent:-.13em; } .top.xw p { margin-top:4px; white-space:nowrap; }
 .fan { display:block; flex:none; width:229px; height:auto; margin:-10px -10px -10px 0; }
 .top.slim div { display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:13px; padding-bottom:13px; }
-/* “象外”的列表页和文章页：米色的纸底，字用思源宋体，引文用霞鹜文楷（都是 SIL OFL 1.1；essay.woff2、kai.woff2，由 build.py 的 web_fonts() 裁剪，只有这两种页面会下载）。
+/* “象外”的列表页和文章页：米色的纸底，字用思源宋体，列表里的摘要和文章里的引文用霞鹜文楷（都是 SIL OFL 1.1；essay.woff2、kai.woff2，由 build.py 的 web_fonts() 裁剪，只有这两种页面会下载）。
    列表页和首页一样宽，来回点时位置不跳；文章页的正文宽 700、字号 18，一行三十九个字上下，读着不串行。金线、金字取自页头圆扇面上的泥金 */
-@font-face { font-family:"Lixiang Essay"; src:url(essay.woff2?v=9214a48f) format("woff2"); font-display:swap; }
-@font-face { font-family:"Lixiang Kai"; src:url(kai.woff2?v=568ffe24) format("woff2"); font-display:swap; }
+@font-face { font-family:"Lixiang Essay"; src:url(essay.woff2?v=f58b759f) format("woff2"); font-display:swap; }
+@font-face { font-family:"Lixiang Kai"; src:url(kai.woff2?v=701262f2) format("woff2"); font-display:swap; }
 body:has(.essays), body:has(.essay) { background:var(--paper); }
 .essays, .essay { --gold:#cfa84a; --rule:#e4dccb; margin:0 auto; font-family:"Lixiang Essay","Source Han Serif SC","Noto Serif CJK SC","Songti SC",serif; }
 .essays ::selection, .essay ::selection { background:#F5D794; }
@@ -374,8 +374,11 @@ body:has(.essays), body:has(.essay) { background:var(--paper); }
 .essays .cal { display:flex; flex-direction:column; padding-top:8px; line-height:1; color:#8A6410; } .cal i, .cal em, .cal u { font-style:normal; text-decoration:none; } .cal u { display:none; }
 .cal i { font-size:15px; letter-spacing:.16em; } .cal b { margin-top:10px; font-weight:400; font-size:32px; letter-spacing:.02em; } .cal em { margin-top:13px; font-size:13px; letter-spacing:.1em; }
 .essays h2 { margin:0 0 10px; font-weight:400; font-size:40px; line-height:1.25; color:var(--navy); transition:color .2s; } .essays li a:hover h2 { color:var(--blue); }
-.essays li p { margin:0; max-width:38em; font-size:17px; line-height:1.95; color:#3a444d; text-align:justify; }
-.essays small { display:block; margin-top:14px; font-size:14px; line-height:1; letter-spacing:.06em; color:var(--soft); }
+.essays li p { margin:0; max-width:36em; font-family:"Lixiang Kai","LXGW WenKai","Kaiti SC",STKaiti,KaiTi,serif; font-size:18px; line-height:1.95; color:#3a444d; text-align:justify; }
+/* 摘要前面的“摘要”两个字：金色的宋体小字，后面隔一道细竖线 */
+.essays .lab { margin-right:.9em; font-family:"Lixiang Essay","Source Han Serif SC","Noto Serif CJK SC","Songti SC",serif; font-size:15px; letter-spacing:.12em; color:#8A6410; }
+.essays .lab::after { content:""; display:inline-block; width:1px; height:.95em; margin-left:.75em; vertical-align:-.1em; background:var(--gold); }
+.essays small { display:block; margin-top:14px; font-size:14px; line-height:1; letter-spacing:.06em; color:var(--soft); } .essays .more { display:none; }
 .essays .go { align-self:center; display:grid; place-items:center; width:48px; height:48px; border:1px solid #cfc5b0; border-radius:50%; font-size:20px; line-height:1; color:var(--navy); transition:transform .2s, background .2s, color .2s, border-color .2s; }
 .essays li a:hover .go { transform:translateX(4px); background:var(--navy); border-color:var(--navy); color:#fff; }
 /* 文章页：标题下面是作者（署名和页脚的是同一个）和日期，日期两边各一道金线；引文和正文一样排，只换成楷体；末尾一只小象收尾 */
@@ -399,7 +402,9 @@ body:has(.essays), body:has(.essay) { background:var(--paper); }
   .essays { padding:22px 18px 48px; } .essays li a { display:block; padding:24px 2px 28px; } .essays .go { display:none; }
   /* 手机上：日期在标题上面写成一行 */
   .essays .cal { display:block; margin-bottom:8px; padding:0; font-size:14px; line-height:1.5; letter-spacing:.04em; } .cal i, .cal b, .cal em { display:none; } .cal u { display:inline; }
-  .essays h2 { margin:0 0 8px; font-size:36px; } .essays li p { font-size:16px; line-height:1.9; } .essays small { font-size:13px; }
+  .essays h2 { margin:0 0 8px; font-size:36px; } .essays li p { font-size:17px; line-height:1.9; }
+  /* 手机上没有右边的箭头，字数那行的右边写“阅读全文 →” */
+  .essays small { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; font-size:13px; letter-spacing:.02em; } .essays .more { display:inline; margin-left:auto; font-size:15px; white-space:nowrap; color:var(--navy); }
   .essay { padding:0 20px 48px; } .essay header { padding:48px 0 44px; } .essay h1 { font-size:52px; } .essay .by { margin-top:14px; font-size:20px; } .essay time { margin-top:16px; font-size:17px; } .essay time::before, .essay time::after { width:32px; }
   .essay p { font-size:17px; line-height:1.95; }
 }
