@@ -372,7 +372,8 @@ body:has(.essays), body:has(.essay) { background:var(--paper); }
 .essays li a { display:grid; grid-template-columns:150px minmax(0,1fr) auto; column-gap:24px; padding:34px 12px 36px 0; border-top:1px solid var(--rule); color:var(--ink); text-decoration:none; }
 .essays li a:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
 .essays .cal { display:flex; flex-direction:column; padding-top:8px; line-height:1; color:#8A6410; } .cal i, .cal em, .cal u { font-style:normal; text-decoration:none; } .cal u { display:none; }
-.cal i { font-size:15px; letter-spacing:.16em; } .cal b { margin-top:10px; font-weight:400; font-size:32px; letter-spacing:.02em; } .cal em { margin-top:13px; font-size:13px; letter-spacing:.1em; }
+/* 日期三行的字号和间距配好了：农历和右边“摘要”那行的字底对齐，改一处要重新量 */
+.cal i { font-size:15px; letter-spacing:.16em; } .cal b { margin-top:9px; font-weight:400; font-size:29px; letter-spacing:.02em; } .cal em { margin-top:10px; font-size:13px; letter-spacing:.1em; }
 .essays h2 { margin:0 0 10px; font-weight:400; font-size:40px; line-height:1.25; color:var(--navy); transition:color .2s; } .essays li a:hover h2 { color:var(--blue); }
 .essays li p { margin:0; max-width:36em; font-family:"Lixiang Kai","LXGW WenKai","Kaiti SC",STKaiti,KaiTi,serif; font-size:18px; line-height:1.95; color:#3a444d; text-align:justify; }
 /* 摘要前面的“摘要”两个字：金色的宋体小字，后面隔一道细竖线 */
