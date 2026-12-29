@@ -181,7 +181,7 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 
 /* ---------- 首页 ---------- */
 /* title.woff2 是思源宋体（SIL OFL 1.1）的子集，只含用到的字，由 build.py 的 web_fonts() 自动裁剪 */
-@font-face { font-family:"Lixiang Title"; src:url(title.woff2?v=e7c1dae7) format("woff2"); }
+@font-face { font-family:"Lixiang Title"; src:url(title.woff2?v=c3c40803) format("woff2"); }
 /* 书名和封面用同样的字：寒蝉拙楷、朱雀仿宋（SIL OFL 1.1）的子集 */
 @font-face { font-family:"Lixiang Book"; src:url(book.woff2?v=2bb8f93c) format("woff2"); }
 @font-face { font-family:"Lixiang Sub"; src:url(sub.woff2?v=8dde37a5) format("woff2"); }
@@ -357,24 +357,53 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 .top.xw h1 { font:400 52px/1.2 "Lixiang Book",var(--serif); letter-spacing:-.12em; text-indent:-.13em; } .top.xw p { margin-top:4px; white-space:nowrap; }
 .fan { display:block; flex:none; width:229px; height:auto; margin:-10px -10px -10px 0; }
 .top.slim div { display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:13px; padding-bottom:13px; }
-.top.narrow div { max-width:688px; }
-.essays ~ .foot, .essay ~ .foot { max-width:688px; margin:0 auto; padding-left:18px; padding-right:18px; }
-.essays, .essay { max-width:688px; margin:0 auto; padding:36px 24px 64px; }
+/* “象外”的列表页和文章页：米色的纸底，字用思源宋体，引文用霞鹜文楷（都是 SIL OFL 1.1；essay.woff2、kai.woff2，由 build.py 的 web_fonts() 裁剪，只有这两种页面会下载）。
+   列表页和首页一样宽，来回点时位置不跳；文章页的正文宽 700、字号 18，一行三十九个字上下，读着不串行。金线、金字取自页头圆扇面上的泥金 */
+@font-face { font-family:"Lixiang Essay"; src:url(essay.woff2?v=9214a48f) format("woff2"); font-display:swap; }
+@font-face { font-family:"Lixiang Kai"; src:url(kai.woff2?v=568ffe24) format("woff2"); font-display:swap; }
+body:has(.essays), body:has(.essay) { background:var(--paper); }
+.essays, .essay { --gold:#cfa84a; --rule:#e4dccb; margin:0 auto; font-family:"Lixiang Essay","Source Han Serif SC","Noto Serif CJK SC","Songti SC",serif; }
+.essays ::selection, .essay ::selection { background:#F5D794; }
+.essays ~ .foot, .essay ~ .foot { padding-left:18px; padding-right:18px; }
+/* 列表页：一篇一行，左边是金色的日期（三行：年、大字的月和日、农历），中间是标题、摘要和字数，右边一个圆圈箭头；左边和页头的“象外”对齐 */
+.essays { max-width:1120px; padding:44px 24px 72px; }
 .essays .none { margin:0; padding:0 0 120px; }
-.essays ul { list-style:none; margin:0; padding:0; }
-.essays li a { display:block; padding:26px 0; border-top:1px solid var(--line); color:var(--ink); text-decoration:none; } .essays li:first-child a { padding-top:0; border-top:0; }
-.essays time { font-size:14px; color:var(--soft); }
-.essays h2 { margin:4px 0 6px; font:400 30px/1.35 var(--serif); color:var(--navy); } .essays li a:hover h2 { color:var(--blue); }
-.essays li p { margin:0; color:#3d4852; }
-.essay h1 { margin:28px 0 0; font:400 48px/1.3 var(--serif); color:var(--navy); text-align:center; }
-.essay .date { margin:6px 0 44px; text-align:center; font-size:14px; color:var(--soft); }
-.essay p { margin:0 0 1.35em; font-size:17px; line-height:1.95; }
-.essay .quote { margin:2em 0; text-align:center; font-family:var(--serif); font-size:19px; color:var(--navy); }
-.essay .end { margin-top:2.4em; text-align:center; color:var(--soft); }
-.essay .back { margin:3em 0 0; font-size:15px; } .essay .back a { color:var(--blue); text-decoration:none; }
+.essays ul { list-style:none; margin:0; padding:0; border-bottom:1px solid var(--rule); }
+.essays li a { display:grid; grid-template-columns:150px minmax(0,1fr) auto; column-gap:24px; padding:34px 12px 36px 0; border-top:1px solid var(--rule); color:var(--ink); text-decoration:none; }
+.essays li a:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
+.essays .cal { display:flex; flex-direction:column; padding-top:8px; line-height:1; color:#8A6410; } .cal i, .cal em, .cal u { font-style:normal; text-decoration:none; } .cal u { display:none; }
+.cal i { font-size:15px; letter-spacing:.16em; } .cal b { margin-top:10px; font-weight:400; font-size:32px; letter-spacing:.02em; } .cal em { margin-top:13px; font-size:13px; letter-spacing:.1em; }
+.essays h2 { margin:0 0 10px; font-weight:400; font-size:40px; line-height:1.25; color:var(--navy); transition:color .2s; } .essays li a:hover h2 { color:var(--blue); }
+.essays li p { margin:0; max-width:38em; font-size:17px; line-height:1.95; color:#3a444d; text-align:justify; }
+.essays small { display:block; margin-top:14px; font-size:14px; line-height:1; letter-spacing:.06em; color:var(--soft); }
+.essays .go { align-self:center; display:grid; place-items:center; width:48px; height:48px; border:1px solid #cfc5b0; border-radius:50%; font-size:20px; line-height:1; color:var(--navy); transition:transform .2s, background .2s, color .2s, border-color .2s; }
+.essays li a:hover .go { transform:translateX(4px); background:var(--navy); border-color:var(--navy); color:#fff; }
+/* 文章页：标题下面是作者（署名和页脚的是同一个）和日期，日期两边各一道金线；引文和正文一样排，只换成楷体；末尾一只小象收尾 */
+.essay { max-width:748px; padding:0 24px 64px; color:#232d36; }
+.essay header { padding:72px 0 60px; text-align:center; }
+.essay h1 { margin:0; font-weight:400; font-size:68px; line-height:1.25; color:var(--navy); text-wrap:balance; }
+.essay .by { margin-top:20px; font-size:23px; line-height:1; color:var(--navy); }
+.essay time { display:flex; justify-content:center; align-items:center; gap:18px; margin-top:20px; font-size:20px; line-height:1; letter-spacing:.14em; text-indent:.14em; color:#8A6410; }
+.essay time::before, .essay time::after { content:""; width:44px; height:1px; background:var(--gold); }
+.essay p { margin:0 0 1.45em; font-size:18px; line-height:2.05; text-align:justify; }
+.essay .quote { font-family:"Lixiang Kai","LXGW WenKai","Kaiti SC",STKaiti,KaiTi,serif; }
+.essay .end { margin:3em 0 0; text-align:center; font-size:16px; letter-spacing:.1em; color:var(--soft); }
+.essay .mark-end { display:flex; justify-content:center; align-items:center; gap:16px; margin-top:22px; } .essay .mark-end svg { flex:none; width:40px; max-width:none; margin:0; }
+.essay .mark-end::before, .essay .mark-end::after { content:""; width:72px; height:1px; background:var(--gold); }
+.essay .back { margin:56px 0 0; text-align:center; font-size:15px; line-height:1; }
+.essay .back a { display:inline-block; padding:12px 24px; border:1px solid #cfc5b0; border-radius:999px; color:var(--navy); text-decoration:none; transition:background .2s, color .2s, border-color .2s; }
+.essay .back a:hover { background:var(--navy); border-color:var(--navy); color:#fff; } .essay .back a:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
 @media (max-width:960px) { .aside span { display:none; } }
 @media (max-width:780px) { .aside span { display:inline; } .bar-row { top:-22px; flex-direction:column; align-items:flex-start; gap:12px; } .aside { padding:12px 20px; } }
-@media (max-width:860px) { .essays, .essay { padding:28px 18px 48px; } .essay h1 { font-size:40px; } .top.xw h1 { font-size:46px; } .top.xw p { font-size:15px; } .fan { width:clamp(150px, calc(100vw - 204px), 212.6px); margin:-6px -8px -6px 0; } }
+@media (max-width:860px) {
+  .essays { padding:22px 18px 48px; } .essays li a { display:block; padding:24px 2px 28px; } .essays .go { display:none; }
+  /* 手机上：日期在标题上面写成一行 */
+  .essays .cal { display:block; margin-bottom:8px; padding:0; font-size:14px; line-height:1.5; letter-spacing:.04em; } .cal i, .cal b, .cal em { display:none; } .cal u { display:inline; }
+  .essays h2 { margin:0 0 8px; font-size:36px; } .essays li p { font-size:16px; line-height:1.9; } .essays small { font-size:13px; }
+  .essay { padding:0 20px 48px; } .essay header { padding:48px 0 44px; } .essay h1 { font-size:52px; } .essay .by { margin-top:14px; font-size:20px; } .essay time { margin-top:16px; font-size:17px; } .essay time::before, .essay time::after { width:32px; }
+  .essay p { font-size:17px; line-height:1.95; }
+}
+@media (max-width:860px) { .top.xw h1 { font-size:46px; } .top.xw p { font-size:15px; } .fan { width:clamp(150px, calc(100vw - 204px), 212.6px); margin:-6px -8px -6px 0; } }
 
 /* 给运筹社出道题：首页的入口条、网址/chuti/ */
 .ask-us { position:relative; display:flex; align-items:center; justify-content:space-between; gap:18px 32px; margin-top:22px; padding:18px 22px; border-radius:14px; background:var(--paper); border:1px solid #efe7d8; color:var(--ink); text-decoration:none; transition:transform .15s, box-shadow .15s; }
