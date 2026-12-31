@@ -359,7 +359,7 @@ article:target .tool { border-color:var(--orange); box-shadow:0 0 0 3px rgba(230
 .top.slim div { display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:13px; padding-bottom:13px; }
 /* “象外”的列表页和文章页：米色的纸底，字用思源宋体，列表里的摘要和文章里的引文用霞鹜文楷（都是 SIL OFL 1.1；essay.woff2、kai.woff2，由 build.py 的 web_fonts() 裁剪，只有这两种页面会下载）。
    列表页和首页一样宽，来回点时位置不跳；文章页的正文宽 700、字号 18，一行三十九个字上下，读着不串行。金线、金字取自页头圆扇面上的泥金 */
-@font-face { font-family:"Lixiang Essay"; src:url(essay.woff2?v=1d936d4c) format("woff2"); font-display:swap; }
+@font-face { font-family:"Lixiang Essay"; src:url(essay.woff2?v=0bb3235e) format("woff2"); font-display:swap; }
 @font-face { font-family:"Lixiang Kai"; src:url(kai.woff2?v=701262f2) format("woff2"); font-display:swap; }
 body:has(.essays), body:has(.essay) { background:var(--paper); }
 .essays, .essay { --gold:#cfa84a; --rule:#e4dccb; margin:0 auto; font-family:"Lixiang Essay","Source Han Serif SC","Noto Serif CJK SC","Songti SC",serif; }
